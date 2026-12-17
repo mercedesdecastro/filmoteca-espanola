@@ -90,6 +90,7 @@ body:not(.nav-oculta) .capitulos{top:var(--nav)}
 .butacas::before{top:4px}
 .butacas::after{top:44px;left:22px;background:repeating-linear-gradient(90deg,#1c1c1c 0 60px,transparent 60px 70px)}
 .hoy-mas{margin-top:48px}
+.hoy-ind{display:none}
 .esp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:300px 300px 300px 300px;border:1px solid var(--ink);gap:1px;background:var(--ink)}
 .esp > *{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:24px}
 .e-f{color:var(--paper);background:#000}
@@ -143,19 +144,15 @@ body:not(.nav-oculta) .capitulos{top:var(--nav)}
   .d-entras img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
   .d-entras .cap{position:absolute;top:80px;right:20px;font:400 12px/16px var(--mono);text-transform:uppercase}
   .d-entras .tx{position:absolute;left:20px;right:20px;bottom:76px;font:500 22px/30px var(--sans)}
-  .hoy-head{flex-direction:column-reverse;gap:16px}
-  .hoy-head .chips{display:none}
-  .hoy-head .t-xl{font:500 48px/48px var(--sans);text-transform:none;letter-spacing:-.02em}
-  .hoy .rail{display:none}
-  .hoy-lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-  .hoy-lista li{position:relative;margin:16px 0 0;padding:0 0 16px 22px;border-bottom:2px solid var(--ink)}
-  .hoy-lista li::before{content:"";position:absolute;left:0;top:0;bottom:16px;width:6px;background:var(--c)}
-  .hl-top{display:flex;justify-content:space-between;align-items:flex-start}
-  .hl-top b{font:400 32px/40px var(--mono)}
-  .hl-top span{font:400 14px/20px var(--mono);text-transform:uppercase;padding-top:10px}
-  .hoy-lista h3{font:600 20px/28px var(--sans);margin:8px 0}
-  .hoy-lista p{font:400 12px/16px var(--mono);text-transform:uppercase;color:var(--text-2);margin-bottom:12px}
-  .hoy-mas{display:flex;width:100%;background:var(--ink);color:var(--paper);border:0;min-height:48px;margin-top:32px}
+  /* Hoy en el Doré en móvil = igual que en la Home: fecha, chips, carrusel de tarjetas e indicador */
+  .hoy-head{flex-direction:column;gap:24px;margin-bottom:24px}
+  .hoy-head .side{align-items:flex-start;gap:24px}
+  .hoy-head .t-xl{font:600 40px/48px var(--sans);letter-spacing:-1px;text-transform:none;max-width:180px}
+  .hoy .rail{display:flex;margin:0 calc(var(--pad) * -1) 0 0;padding:0 var(--pad) 0 0;gap:12px;scroll-padding-inline:0}
+  .hoy .rail .card{width:300px}
+  .hoy-lista{display:none!important}
+  .hoy-ind{display:block;margin-top:24px;font:400 12px/16px var(--mono)}
+  .hoy-mas{display:flex;width:100%;min-height:54px;margin-top:24px}
   main{display:flex;flex-direction:column}
   main > *{order:0}
   .col-dic{order:2;padding-top:56px}

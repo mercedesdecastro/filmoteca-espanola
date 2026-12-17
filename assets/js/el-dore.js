@@ -62,7 +62,11 @@
   document.querySelectorAll('.hoy .chip').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.hoy .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(b.dataset.r);
   }));
-  pinta('hoy'); FE.arrastre && FE.arrastre(rail);
+  // indicador del carrusel en móvil, como en la Home: «● ○ ○   1 / 3»
+  const ind = () => { const n = rail.querySelectorAll('.card').length, w = (rail.firstElementChild?.offsetWidth || 300) + 12, i = Math.min(n - 1, Math.round(rail.scrollLeft / w)); $('hoyInd').textContent = n > 1 ? Array.from({ length: n }, (_, k) => k === i ? '●' : '○').join(' ') + `   ${i + 1} / ${n}` : ''; };
+  rail.addEventListener('scroll', ind, { passive: true });
+  document.querySelectorAll('.hoy .chip').forEach(b => b.addEventListener('click', () => { rail.scrollLeft = 0; requestAnimationFrame(ind); }));
+  pinta('hoy'); FE.arrastre && FE.arrastre(rail); ind();
 
   // Horario de taquilla (hoy = jueves, como en el diseño)
   const HORARIO = [['Lunes', 'Cerrado'], ['Martes', '17:00–20:00'], ['Miércoles', '17:00–20:00'], ['Jueves', '17:00–20:00'], ['Viernes', '17:00–20:00'], ['Sábado', '17:00–20:00'], ['Domingo', '17:00–20:00']];
