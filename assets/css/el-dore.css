@@ -147,9 +147,9 @@ body:not(.nav-oculta) .capitulos{top:var(--nav)}
   /* Hoy en el Doré en móvil = igual que en la Home: fecha, chips, carrusel de tarjetas e indicador */
   .hoy-head{flex-direction:column;gap:24px;margin-bottom:24px}
   .hoy-head .side{align-items:flex-start;gap:24px}
-  .hoy-head .t-xl{font:600 40px/48px var(--sans);letter-spacing:-1px;text-transform:none;max-width:180px}
+  .hoy-head .t-xl{font:600 40px/48px var(--sans);letter-spacing:-1px;text-transform:uppercase;max-width:180px}
   .hoy .rail{display:flex;margin:0 calc(var(--pad) * -1) 0 0;padding:0 var(--pad) 0 0;gap:12px;scroll-padding-inline:0}
-  .hoy .rail .card{width:300px}
+  .hoy .rail .card{width:264px}
   .hoy-lista{display:none!important}
   .hoy-ind{display:block;margin-top:24px;font:400 12px/16px var(--mono)}
   .hoy-mas{display:flex;width:100%;min-height:54px;margin-top:24px}
