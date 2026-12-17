@@ -304,10 +304,10 @@
 .reco .ph{background:var(--c);margin:0;padding:0}
 .reco .ph img{display:block;object-fit:cover;transform:scale(1.06);transform-origin:50% 50%}
 .reco .info{margin-top:0}
-/* móvil: solo la primera película, un panel de pantalla completa; botón a todo el ancho encima del título */
+/* móvil (17 dic, Mercedes): la misma animación que en escritorio, los tres paneles apilados y sticky
+   (cada película sube y tapa a la anterior); botón a todo el ancho */
 @media (max-width:759px){
-  .ap:not(:first-child){display:none}
-  .ap{position:relative;height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));padding:0 20px 32px}
+  .ap{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));padding:0 20px 32px}
   .ap-in{align-items:stretch;gap:24px}
   .ap-buy{width:100%}
   .ap-t{font-size:clamp(48px,15vw,96px)}
