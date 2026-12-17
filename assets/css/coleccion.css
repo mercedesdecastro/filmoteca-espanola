@@ -74,7 +74,7 @@
 }
 @media (prefers-reduced-motion:reduce){.cl-title,.cl-sub,.cl-hero-txt .t-cap,.cl-hero-txt .btn,.cl-hero-img img{animation:none}}
 
-/* Móvil exacto al Figma «Colección móvil» (583:605 …): foto arriba, bloque de color, contexto y fichas en horizontal */
+/* Móvil: foto arriba y bloque de color (Figma 583:605) + las mismas secciones y textos que el escritorio (17 dic, Mercedes) */
 .cl-ctx-m{display:none}
 @media (max-width:899px){
   .cl-back{padding:16px 18px}
@@ -82,17 +82,21 @@
   .cl-hero,.cl-hero.izq{display:flex;flex-direction:column-reverse;min-height:0;margin-top:0}
   .cl-hero-img{height:220px;flex:none}
   .cl-hero-img img{height:100%}
-  .cl-hero-txt{padding:12px 18px 27px;min-height:200px;gap:2px;justify-content:flex-start}
-  .cl-hero-txt .t-cap,.cl-hero-txt .btn{display:none}
+  .cl-hero-txt{padding:16px 18px 24px;min-height:200px;gap:8px;justify-content:flex-start}
+  .cl-hero-txt .t-cap{font:600 13px/16px var(--sans);text-transform:uppercase}
+  .cl-hero-txt .btn{margin-top:12px;height:48px;min-height:48px}
   .cl-title{font:700 32px/38px var(--sans);letter-spacing:-.01em}
-  .cl-sub{font:400 18px/22px var(--sans);margin-top:auto}
-  .cl-intro{display:block;padding:11px 18px 0}
-  .cl-txt{display:none}
-  .cl-ctx{display:block;margin:0}
-  .cl-ctx img{width:100%;height:115px;aspect-ratio:auto;object-fit:cover}
-  .cl-ctx>div{display:none}
-  .cl-ctx-m{display:block;font:600 21px/26px var(--sans);margin-top:11px}
-  .cl-pelis{padding:30px 18px 111px}
+  .cl-sub{font:400 18px/22px var(--sans)}
+  .cl-intro{display:flex;flex-direction:column;gap:32px;padding:32px 18px 0}
+  .cl-txt{display:flex;gap:10px}
+  .cl-txt h2{font:600 26px/31px var(--sans)}
+  .cl-txt .t-blg{font:400 16px/22px var(--sans)}
+  .cl-ctx{display:flex;flex-direction:column;gap:16px;margin:0}
+  .cl-ctx img{width:100%;height:180px;aspect-ratio:auto;object-fit:cover}
+  .cl-ctx>div{display:flex;padding:0;gap:12px}
+  .cl-ctx-f{font:600 20px/26px var(--sans)}
+  .cl-ctx-m{display:none}
+  .cl-pelis{padding:40px 18px 56px}
   .cl-h2{font:700 33px/40px var(--sans);letter-spacing:-.02em;margin-bottom:10px}
   .cl-grid{display:flex;flex-direction:column;gap:16px;overflow:visible;margin:0;padding:0}
   .pf{position:relative;display:grid;grid-template-columns:132px 1fr;column-gap:10px;align-items:start;width:auto;min-width:0;padding:12px 12px 77px;background:var(--c);flex:none}
@@ -104,7 +108,14 @@
   .pf-info .estado{font:400 13px/16px var(--sans);margin-top:14px}
   .pf-info .estado::before{display:none}
   .pf-info .btn{position:absolute;left:12px;right:12px;bottom:17px;width:auto;height:48px;min-height:48px;font:600 16px/19px var(--sans);margin:0}
-  .cl-sigue,.cl-rel{display:none}
+  .cl-sigue{padding:0 18px}
+  .cl-caja{padding:28px 20px;gap:16px}
+  .cl-caja h2{font:600 26px/31px var(--sans)}
+  .cl-caja p{font:400 16px/22px var(--sans)}
+  .cl-rel{padding:56px 18px 72px}
+  .cl-rel .cl-h2{font:700 28px/34px var(--sans)}
+  .rel{grid-template-columns:120px 1fr;min-height:140px}
+  .rel-n{font-size:22px}
 }
 
 /* 17 dic: carteles sin franjas blancas (contenedor 2:3 del color de la colección; imagen que cubre y se amplía un 6 %) */

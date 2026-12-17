@@ -152,27 +152,43 @@
 }
 .co-sec .arrow-btn,.co-hero .arrow-btn.claro{width:44px;height:44px}
 .co-sec .arrow-btn{background:#191919}
-/* Móvil exacto al Figma «Colecciones · Móvil 390» (583:599): portada, «Descubre el cine.» y las 9 colecciones */
+/* Móvil (17 dic, Mercedes): mismas secciones y textos que el escritorio, adaptados a 390 */
 .solo-movil,.col-btn{display:none}
 @media (max-width:899px){
-  .solo-esc{display:none!important}
-  .solo-movil{display:inline}
-  .co-hero{padding:20px 18px 28px;gap:12px;margin-top:9px;background:#191919}
-  .co-title{font:700 44px/53px var(--sans);letter-spacing:-.01em}
-  .co-strip{grid-template-columns:1fr;height:190px}
+  .co-hero{padding:20px 20px 32px;gap:16px;margin-top:9px;background:#191919}
+  .co-title{font:700 44px/53px var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+  .co-strip{grid-template-columns:1fr;height:200px}
   .co-strip img:first-child,.co-strip img:last-child{display:none}
-  .co-arrows,.co-hero .t-display,.co-hero .t-blg{display:none}
-  .co-sec{padding:20px 18px 40px}
-  .co-sec .sec-head{margin-bottom:15px;gap:0}
-  .co-sec .sec-head .t-blg,.co-filtros{display:none}
-  .co-h2{font:700 36px/43px var(--sans);letter-spacing:-.02em}
-  .co-grid{grid-template-columns:1fr;gap:20px;border:0}
-  .col{border:0;height:300px;position:relative}
-  .col-img{aspect-ratio:auto;height:176px;flex:none}
-  .col-txt{padding:11px 14px 9px;gap:0;min-height:0;flex:1;justify-content:space-between}
-  .col-txt .t-cap,.col-txt .t-bsm,.col-txt .arrow-btn{display:none}
+  .co-arrows{display:none}
+  .co-hero .t-display{font:700 26px/31px var(--sans);text-transform:uppercase;letter-spacing:-.01em;margin-top:8px}
+  .co-hero .t-blg{font:400 16px/21px var(--sans)}
+  .co-sec{padding:40px 20px}
+  .co-sec .sec-head{margin-bottom:20px;gap:8px}
+  .co-sec .sec-head .t-blg{font:400 16px/21px var(--sans)}
+  .co-h2{font:700 32px/38px var(--sans);letter-spacing:-.02em}
+  .destacadas{gap:16px}
+  .dest-txt{gap:12px;padding:20px}
+  .dest-txt .t-cap{font:600 13px/16px var(--sans);text-transform:uppercase}
+  .dest-txt .t-xl{font:700 34px/38px var(--sans);text-transform:uppercase;letter-spacing:-.01em}
+  .dest-txt .t-bmd{font:400 16px/21px var(--sans)}
+  .dest-txt .arrow-btn{align-self:flex-start;margin:4px 0 0}
+  .co-filtros{margin:0 0 20px;gap:8px}
+  .dd-btn{height:44px;min-height:44px;padding:0 16px;border-radius:22px;font:600 15px/20px var(--sans)}
+  #cuenta{font:600 15px/20px var(--sans);color:var(--ink);width:100%}
+  .co-grid{grid-template-columns:1fr;gap:16px;border:0}
+  .col{border:0;position:relative}
+  .col-img{aspect-ratio:auto;height:200px;flex:none}
+  .col-txt{padding:16px 20px 20px;gap:6px;min-height:150px}
+  .col-txt .t-cap{font:600 13px/16px var(--sans);letter-spacing:0;white-space:pre}
   .col-txt h3{font:700 26px/31px var(--sans);letter-spacing:-.01em}
-  .col-btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;background:#191919;color:var(--paper);font:600 16px/19px var(--sans)}
+  .col-txt .t-bsm{font:400 16px/20px var(--sans);padding-right:56px}
+  .col-txt .arrow-btn{position:absolute;right:16px;bottom:16px;margin:0}
+  .ganas{gap:16px}
+  .gana img{aspect-ratio:auto;height:180px;flex:none}
+  .gana-txt{position:relative;padding:20px 20px 72px;gap:8px}
+  .gana-txt h3{font:700 30px/34px var(--sans);letter-spacing:-.01em}
+  .gana-txt .t-bmd{font:400 16px/21px var(--sans)}
+  .gana-txt .arrow-btn{position:absolute;right:16px;bottom:16px;margin:0}
 }
 .dd-btn{border-color:var(--stroke)}
 .dd-btn:hover,.dd-btn[aria-expanded="true"]{border-color:var(--ink)}
