@@ -157,9 +157,9 @@ async function mountSala() {
 /* ---------- Paso 3 · Tarifas ---------- */
 function rates() {
   const hall = hallOf(st.ses);
-  $('rates').innerHTML = st.seats.map((id, i) => `<fieldset class="rate"><legend>${seatTxt(hall, id)}</legend>
+  $('rates').innerHTML = st.seats.map((id, i) => `<div class="rate" role="radiogroup" aria-labelledby="rl${i}"><p class="rate-t" id="rl${i}">${seatTxt(hall, id)}</p>
     ${TARIFAS.map(t => `<label><input type="radio" name="r${i}" value="${t.id}" data-seat="${id}" ${(st.rates[id] || 'general') === t.id ? 'checked' : ''}><b>${euros(t.precio)}</b><span>${t.nombre}</span></label>`).join('')}
-  </fieldset>`).join('');
+  </div>`).join('');
 }
 $('rates').addEventListener('change', e => { const i = e.target; if (i.dataset.seat) { st.rates[i.dataset.seat] = i.value; resumen(); } });
 $('codeBtn').addEventListener('click', () => {

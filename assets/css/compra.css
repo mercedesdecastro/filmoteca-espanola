@@ -44,7 +44,7 @@
 .k-two h1+p{margin:6px 0 24px}
 .rates{display:flex;flex-direction:column;gap:16px;margin:24px 0 16px}
 .rate{display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:16px}
-.rate legend{font:600 18px/24px var(--sans);float:left;padding:0}
+.rate .rate-t{font:600 18px/24px var(--sans);margin:0;min-width:0}
 .rate label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .rate label:hover{border-color:var(--ink)}
 .rate input{position:absolute;opacity:0;pointer-events:none}
@@ -122,7 +122,7 @@
 .ticket .qr{position:absolute;left:50%;top:356px;width:118px;height:118px;margin-left:-59px}
 .ticket .code{position:absolute;left:0;right:0;top:484px;text-align:center;margin:0}
 
-@media (max-width:1199px){ .k-two{grid-template-columns:minmax(0,1fr) 340px;gap:40px} .rate{grid-template-columns:1fr 1fr 1fr} .rate legend{grid-column:1/-1;margin-bottom:4px} .k-done{grid-template-columns:1fr} }
+@media (max-width:1199px){ .k-two{grid-template-columns:minmax(0,1fr) 340px;gap:40px} .rate{grid-template-columns:1fr 1fr 1fr} .rate .rate-t{grid-column:1/-1;margin-bottom:4px} .k-done{grid-template-columns:1fr} }
 @media (max-width:899px){
   .k-bar{height:56px;padding:0 20px}
   .k-film{display:block}
