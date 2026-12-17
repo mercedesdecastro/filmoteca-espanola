@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entradas · Cine Doré · Filmoteca Española</title>
+<meta name="claude:search" content="Web de la Filmoteca Española y el Cine Doré: cartelera de diciembre, fichas de película, colecciones y compra de entradas con plano 3D de la sala. Diseño editorial en blanco y negro con colores por ciclo.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="sala-3d/sala-3d.css">
+<link rel="stylesheet" href="assets/css/compra.css">
+</head>
+<body data-page="compra" data-sin-pie class="nav-fija">
+<main id="main">
+  <!-- Cabecera de la compra + progreso (igual en escritorio y móvil) -->
+  <header class="k-top">
+    <div class="k-bar"><button class="k-back" id="back">← Atrás</button><span class="k-film" id="kFilm"></span></div>
+    <div class="k-prog" id="prog" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span id="progTxt">Paso 1 de 4 · Sesión</span>
+    </div>
+    <div class="k-sum" id="kSum" hidden><p><b id="sumFilm"></b><span id="sumSes"></span><span class="sum-ver" aria-hidden="true">Ver resumen ↓</span></p><b id="sumTotal"></b><button class="k-sum-tg" id="sumTg" aria-expanded="false" aria-controls="kDet"><span class="sr">Ver el resumen de la compra</span></button></div>
+    <div class="k-det" id="kDet" hidden><div class="resumen" id="kDetR"></div></div>
+  </header>
+
+  <!-- Paso 1 · Sesión: cartel a la izquierda, sesiones a la derecha -->
+  <section class="k-step k-ses" id="step1" aria-labelledby="h1s">
+    <article class="k-poster" id="kPoster"></article>
+    <div><h1 class="t-title" id="h1s" tabindex="-1">Elige sesión</h1><ul class="slist" id="slist"></ul></div>
+  </section>
+
+  <!-- Paso 2 · Butacas (sala 3D: solo se carga al elegir sesión) -->
+  <section class="k-step k-sala" id="step2" aria-label="Elige tus butacas" hidden></section>
+
+  <!-- Paso 3 · Tarifas -->
+  <section class="k-step k-two" id="step3" hidden>
+    <div>
+      <h1 class="t-hlg" tabindex="-1">¿Quién viene?</h1>
+      <p class="t-bmd muted">Una tarifa por butaca. La reducida y la de menores se acreditan en la puerta.</p>
+      <div class="rates" id="rates"></div>
+      <p class="t-bsm muted">Reducida: estudiantes, mayores de 65, personas en paro y carné joven.</p>
+      <div class="code"><button class="btn btn-secondary k-small" id="codeBtn" aria-expanded="false">Tengo un abono o un código</button>
+        <div class="field" id="codeField" hidden><label for="code">Código o número de abono</label><div class="row"><input id="code" autocomplete="off"><button class="btn btn-primary" id="codeApply">Aplicar</button></div><p class="hint" id="codeMsg"></p></div></div>
+    </div>
+    <aside class="resumen-wrap"><div class="resumen" data-resumen></div><button class="btn btn-primary btn-lg k-cta" id="toPay">Continuar al pago</button><p class="t-bsm muted">Sin gastos de gestión</p></aside>
+  </section>
+
+  <!-- Paso 4 · Pago -->
+  <section class="k-step k-two" id="step4" hidden>
+    <form id="payForm" novalidate>
+      <h1 class="t-hlg" tabindex="-1">Pago</h1>
+      <div class="aviso" id="payErr" role="alert" hidden><span class="estado" data-e="agotado">No hemos podido cobrar el pago.</span> Revisa los datos de la tarjeta o prueba con Bizum. <a href="#cardNum">Revisar tarjeta</a></div>
+      <div class="frow">
+        <div class="field"><label for="mail">Correo electrónico</label><input id="mail" type="email" autocomplete="email" required placeholder="nombre@correo.es"><p class="hint">Aquí te enviamos las entradas</p></div>
+        <div class="field"><label for="name">Nombre</label><input id="name" autocomplete="name" required></div>
+      </div>
+      <div class="methods" role="radiogroup" aria-label="Forma de pago">
+        <button type="button" role="radio" aria-checked="true" data-m="tarjeta">Tarjeta</button><button type="button" role="radio" aria-checked="false" data-m="bizum">Bizum</button><button type="button" role="radio" aria-checked="false" data-m="apple">Apple Pay</button><button type="button" role="radio" aria-checked="false" data-m="google">Google Pay</button>
+      </div>
+      <div class="frow card-row" id="cardRow">
+        <div class="field"><label for="cardNum">Número de tarjeta</label><input id="cardNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19"><p class="hint err" hidden>Revisa el número: son 16 cifras</p></div>
+        <div class="frow">
+          <div class="field"><label for="exp">Caducidad</label><input id="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / AA" maxlength="7"><p class="hint err" hidden>Formato MM / AA</p></div>
+          <div class="field"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="3"><p class="hint err" hidden>Son 3 cifras</p></div>
+        </div>
+      </div>
+      <p class="t-bsm muted" id="altPay" hidden>Te pediremos confirmar el pago en el siguiente paso.</p>
+      <label class="check"><input type="checkbox" id="terms" required><span>Acepto las condiciones de compra</span></label>
+      <p class="t-bsm muted">Prueba: termina la tarjeta en 0000 para ver el estado de error.</p>
+    </form>
+    <aside class="resumen-wrap"><div class="resumen" data-resumen></div><button class="btn btn-primary btn-lg k-cta" id="payBtn" form="payForm" type="submit">Pagar</button><p class="t-bsm muted">Sin gastos de gestión</p></aside>
+  </section>
+
+  <!-- Paso 5 · Tu entrada -->
+  <section class="k-step k-done" id="step5" hidden>
+    <div class="done-txt">
+      <p class="estado">Reserva confirmada</p>
+      <h1 class="t-display" tabindex="-1">Nos vemos en la sala</h1>
+      <p class="t-blg muted" id="doneTxt"></p>
+      <div class="acts"><button class="btn btn-primary btn-lg" id="wallet">Añadir a la cartera</button><a class="btn btn-secondary btn-lg k-small" href="index.html">Volver al inicio</a></div>
+      <div class="how"><p>Cine Doré · C/ Santa Isabel 3, Madrid · Metro Antón Martín</p><p class="t-bsm muted">Llega 15 minutos antes: la sala se cierra al empezar.</p></div>
+    </div>
+    <div class="tickets" id="tickets"></div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/imagenes.js"></script>
+<script src="assets/js/sitio.js"></script>
+<script type="importmap">{"imports":{"three":"./sala-3d/vendor/three.module.min.js"}}</script>
+<script type="module" src="assets/js/compra.js"></script>
+</body>
+</html>

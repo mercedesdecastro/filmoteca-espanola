@@ -1,0 +1,189 @@
+/* =====================================================================
+   COMPRA DE ENTRADAS · Figma «Ficha de película» y=7200 (escritorio) / 8400 (móvil)
+   Pasos: Sesión → Butacas (sala 3D) → Tarifas → Pago → Tu entrada
+   ===================================================================== */
+.k-top{border-bottom:1px solid var(--line)}
+.k-bar{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 40px;border-bottom:1px solid var(--line)}
+.k-back{font:400 16px/24px var(--sans);min-height:44px}
+.k-back:hover{text-decoration:underline;text-underline-offset:4px}
+.k-film{display:none;font:600 16px/24px var(--sans)}
+.k-prog{padding:16px 40px 16px}
+.k-prog .bars{display:flex;gap:4px}
+.k-prog i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background-color .3s}
+.k-prog i.on{background:var(--ink)}
+.k-prog span{display:block;margin-top:8px;font:400 14px/20px var(--sans);color:var(--text-2)}
+.k-sum{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 64px;border-top:1px solid var(--line)}
+.k-sum p{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.k-sum p b,.k-sum>b{font:600 18px/22px var(--sans)}
+.k-sum span{font:600 16px/19px var(--sans)}
+.k-step{padding:48px 40px 96px;max-width:1440px;margin:0 auto}
+.k-step.k-sala{padding:24px 40px 64px}
+
+/* paso 1 */
+.k-ses{display:grid;grid-template-columns:360px minmax(0,600px);gap:112px;justify-content:center;align-items:start}
+.k-poster{background:var(--c)}
+.k-poster img{width:100%;aspect-ratio:360/539;object-fit:cover}
+.k-poster div{padding:18px 20px 20px}
+.k-poster .k{font:600 15px/20px var(--sans);text-transform:uppercase}
+.k-poster h2{font:600 23px/30px var(--sans);margin:8px 0}
+.k-poster p{font:400 16px/21px var(--sans)}
+.k-poster p+p{margin-top:8px}
+.slist{display:grid;gap:8px;margin-top:8px}
+.sbtn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:17px 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:border-color .15s,background-color .15s}
+.sbtn:hover{border-color:var(--ink);background:#fff}
+.sbtn .d,.sbtn .m{font:400 14px/20px var(--sans);color:var(--text-2)}
+.sbtn .t{display:block;font:600 28px/36px var(--sans);margin:2px 0;font-variant-numeric:tabular-nums}
+.sbtn .m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.sbtn .estado{font-size:15px}
+.sbtn .arrow{font:600 20px/28px var(--sans);transition:transform .2s}
+.sbtn:hover .arrow{transform:translateX(4px)}
+.sbtn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+
+/* pasos 3 y 4 */
+.k-two{display:grid;grid-template-columns:minmax(0,880px) 400px;justify-content:space-between;gap:48px 80px;align-items:start}
+.k-two h1+p{margin:6px 0 24px}
+.rates{display:flex;flex-direction:column;gap:16px;margin:24px 0 16px}
+.rate{display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:16px}
+.rate legend{font:600 18px/24px var(--sans);float:left;padding:0}
+.rate label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.rate label:hover{border-color:var(--ink)}
+.rate input{position:absolute;opacity:0;pointer-events:none}
+.rate label b{font:600 20px/24px var(--sans)}
+.rate label span{font:400 13px/17px var(--sans)}
+.rate label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rate label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.code{margin-top:24px}
+.k-small{min-height:48px;padding:0 24px}
+.resumen-wrap{position:sticky;top:24px;display:flex;flex-direction:column;gap:12px}
+.resumen{border:1px solid var(--ink);border-radius:16px;overflow:hidden}
+.resumen .rh{background:var(--c);padding:16px 24px}
+.resumen .rh b{display:block;font:600 24px/32px var(--sans)}
+.resumen .rh span{font:400 14px/20px var(--sans)}
+.resumen .rl{padding:20px 24px 4px;display:flex;flex-direction:column;gap:8px}
+.resumen .rl p{display:flex;justify-content:space-between;gap:12px}
+.resumen .tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 24px 0;padding:12px 0 20px;border-top:1px solid var(--line)}
+.resumen .tot b{font:600 32px/40px var(--sans)}
+.k-cta{width:100%}
+
+/* formulario */
+#payForm{display:flex;flex-direction:column;gap:24px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card-row{grid-template-columns:minmax(0,564px) minmax(0,300px)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:400 14px/20px var(--sans)}
+.field input{height:52px;border:1px solid var(--border);border-radius:12px;background:var(--paper);padding:0 16px;font:400 16px/24px var(--sans);color:var(--ink)}
+.field input:focus{outline:none;border:2px solid var(--text-2);padding:0 15px}
+.field input[aria-invalid="true"]{border:2px solid var(--error);padding:0 15px}
+.field .row{display:flex;gap:8px}
+.field .row input{flex:1}
+.hint{font:400 14px/20px var(--sans);color:var(--text-2)}
+.hint.err{color:var(--error)}
+.methods{display:flex;flex-wrap:wrap;gap:8px}
+.methods button{height:40px;padding:0 16px;border:1px solid var(--border);border-radius:999px;font:600 16px/24px var(--sans)}
+.methods button[aria-checked="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.check{display:flex;align-items:center;gap:12px;font:400 16px/24px var(--sans);cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--ink);margin:0}
+.aviso{border-top:4px solid var(--rojo);padding:16px 0;font:400 16px/24px var(--sans)}
+.aviso .estado{font-size:16px}
+.aviso a{text-decoration:underline;font-weight:600}
+
+/* paso 5 · tu entrada */
+.k-done{display:grid;grid-template-columns:560px minmax(0,1fr);gap:40px;align-items:center;padding-top:64px}
+.done-txt{display:flex;flex-direction:column;gap:20px}
+.done-txt .estado{font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.how{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.tickets{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;perspective:900px}
+.ticket{position:relative;width:320px;height:520px;color:var(--ink);transform:rotate(var(--r));animation:drop .8s var(--ease) both}
+.ticket:nth-child(2){animation-delay:.12s}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(0)}}
+.ticket .shape{position:absolute;inset:0;background:var(--c);
+  -webkit-mask:radial-gradient(circle 16px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 16px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 16px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 16px at 100% 100%,#0000 98%,#000) bottom right;
+  -webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;
+  mask:radial-gradient(circle 16px at 0 0,#0000 98%,#000) top left,radial-gradient(circle 16px at 100% 0,#0000 98%,#000) top right,radial-gradient(circle 16px at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle 16px at 100% 100%,#0000 98%,#000) bottom right;
+  mask-size:51% 51%;mask-repeat:no-repeat}
+.ticket .notch{position:absolute;top:323px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.ticket .notch.l{left:-10px}.ticket .notch.r{right:-10px}
+.ticket .in{position:absolute;inset:0;padding:44px 42px 0}
+.ticket .cap{font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.02em}
+.ticket h3{font:600 28px/36px var(--sans);text-transform:uppercase}
+.ticket .film{font:600 20px/28px var(--sans);margin-top:12px}
+.ticket .when{font:500 14px/20px var(--mono)}
+.ticket .grid{display:flex;margin-top:22px}
+.ticket .grid div{padding:0 12px}
+.ticket .grid div:first-child{padding-left:0}
+.ticket .grid div+div{border-left:1px solid var(--ink)}
+.ticket .grid b{display:block;font:600 32px/40px var(--sans)}
+.ticket .price{display:flex;align-items:baseline;gap:14px;margin-top:14px}
+.ticket .price b{font:600 20px/28px var(--sans)}
+.ticket .side{position:absolute;top:70px;font:400 11px/1 var(--mono);letter-spacing:.3em;writing-mode:vertical-rl;text-transform:uppercase;white-space:pre}
+.ticket .side.l{left:14px;transform:rotate(180deg)}.ticket .side.r{right:14px}
+.ticket .troquel{position:absolute;left:30px;right:30px;top:333px;border-top:1.5px dashed var(--ink)}
+.ticket .qr{position:absolute;left:50%;top:356px;width:118px;height:118px;margin-left:-59px}
+.ticket .code{position:absolute;left:0;right:0;top:484px;text-align:center;margin:0}
+
+@media (max-width:1199px){ .k-two{grid-template-columns:minmax(0,1fr) 340px;gap:40px} .rate{grid-template-columns:1fr 1fr 1fr} .rate legend{grid-column:1/-1;margin-bottom:4px} .k-done{grid-template-columns:1fr} }
+@media (max-width:899px){
+  .k-bar{height:56px;padding:0 20px}
+  .k-film{display:block}
+  .k-prog{padding:12px 20px}
+  .k-sum{padding:10px 20px}
+  .k-sum p{gap:4px 12px}
+  .k-step{padding:24px 20px 64px}
+  .k-step.k-sala{padding:0 0 40px}
+  .k-ses{grid-template-columns:1fr;gap:24px}
+  .k-poster{display:grid;grid-template-columns:120px 1fr}
+  .k-poster img{height:100%;aspect-ratio:auto}
+  .k-poster div{padding:16px}
+  .k-poster h2{font-size:20px;line-height:26px}
+  .k-poster p{font-size:14px;line-height:20px}
+  .sbtn .t{font-size:24px;line-height:32px}
+  .k-two{grid-template-columns:1fr}
+  .rate{padding:14px}
+  .rate label{min-height:56px;padding:8px 10px}
+  .frow,.card-row{grid-template-columns:1fr}
+  .card-row .frow{grid-template-columns:1fr 1fr}
+  .resumen-wrap{position:static}
+  .k-done{padding-top:32px}
+  .tickets{gap:16px;margin-top:16px}
+  .ticket{transform:none;--r:0deg}
+  .acts .btn{flex:1 1 100%}
+}
+@media print{ .nav,.k-top,.done-txt .acts,.how{display:none!important} .k-done{display:block} }
+.k-step h1:focus,.k-step [tabindex="-1"]:focus{outline:none}
+.check.is-err span{color:#C8321E}
+.field{min-width:0}.field input{width:100%;min-width:0}
+.k-sum{padding-left:40px;padding-right:40px}.k-sum p{gap:0 8px}
+@media (max-width:899px){.k-sum{padding:10px 20px}.k-sum p{font-size:14px}.k-sum p b,.k-sum>b{font-size:16px}.k-sum span{font-size:14px}}
+.k-back{white-space:nowrap;flex:none}.k-film{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* resumen desplegable en móvil */
+.k-sum{position:relative}
+.k-sum-tg{display:none}
+.k-det{display:none}
+@media (max-width:899px){
+  .k-sum{padding-right:56px!important;cursor:pointer}
+  .k-sum-tg{display:block;position:absolute;inset:0;width:100%}
+  .k-sum::after{content:"";position:absolute;right:24px;top:50%;width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-70%) rotate(45deg);transition:transform .25s var(--ease);pointer-events:none}
+  .k-sum.abierto::after{transform:translateY(-30%) rotate(-135deg)}
+  .k-det{display:block;padding:0 20px 16px;border-bottom:1px solid var(--line);animation:detIn .3s var(--ease)}
+  .k-det[hidden]{display:none}
+  .k-det .resumen{border-radius:12px}
+  .k-det .tot b{font-size:24px;line-height:30px}
+}
+@keyframes detIn{from{opacity:0;transform:translateY(-8px)}}
+/* v5 barra resumen como el Figma 350:884 */
+@media (min-width:900px){ .k-sum p{gap:0 24px} #sumSes{font:600 14px/20px var(--sans)} .k-sum p b,.k-sum>b{font:600 16px/22px var(--sans)} }
+.sum-ver{display:none}
+@media (max-width:899px){
+  .k-bar{justify-content:flex-start!important;gap:20px}
+  .k-back{font-size:0}
+  .k-back::before{content:"←";font-size:18px}
+  .k-sum p b#sumFilm,.k-sum #sumSes{display:none}
+  .sum-ver{display:inline;font:600 16px/22px var(--sans)}
+  #sumTotal{white-space:nowrap}
+  .k-sum::after{display:none}
+  .k-sum{padding-right:20px!important}
+  .k-sum.abierto .sum-ver{font-size:0}
+  .k-sum.abierto .sum-ver::before{content:"Ocultar resumen";font-size:16px}
+}

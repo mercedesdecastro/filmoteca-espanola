@@ -1,0 +1,154 @@
+/* Sala 3D · paso «Butacas» · estilo papel (Archivo vivo)
+   Responsive por contenedor (@container): se adapta al hueco que le dé la página,
+   no al ancho de la ventana. Escritorio ≥ 900 px de contenedor, móvil por debajo. */
+
+.s3d {
+  --s3d-paper: #F7F5F0;
+  --s3d-ink: #020202;
+  --s3d-muted: #4C4C4C;
+  --s3d-line: #E9E9E9;
+  --s3d-free: #878787;
+  --s3d-occ: #A3A3A3;
+  --s3d-cycle: #3C82B4;            /* lo sobrescribe opts.cycleColor */
+  --s3d-sans: "PP Neue Montreal", "Inter", system-ui, sans-serif;
+  --s3d-mono: "PP Neue Montreal Mono", "IBM Plex Mono", ui-monospace, monospace;
+  container-type: inline-size;
+  container-name: s3d;
+  color: var(--s3d-ink);
+  font-family: var(--s3d-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.s3d *, .s3d *::before, .s3d *::after { box-sizing: border-box; }
+:where(.s3d) :is(p, h2, ul) { margin: 0; padding: 0; }
+:where(.s3d) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.s3d .s3d-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.s3d :focus-visible { outline: 2px solid var(--s3d-ink); outline-offset: 3px; }
+.s3d .s3d-short { display: none; }
+
+/* ---------- Estructura escritorio ---------- */
+.s3d-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  column-gap: 40px;
+  align-items: start;
+}
+.s3d-session-bar { display: none; }
+.s3d-stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #050404; border-radius: 16px;
+  aspect-ratio: 920 / 640; max-height: calc(100vh - 200px); width: 100%;
+  position: sticky; top: 24px;
+}
+.s3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.s3d-canvas:active { cursor: grabbing; }
+.s3d-hud {
+  position: absolute; inset: 0 0 auto 0; padding: 16px 20px 48px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  pointer-events: none; color: var(--s3d-paper);
+  background: linear-gradient(rgba(0,0,0,.6), transparent);
+}
+.s3d-where-title { display: block; font: 600 20px/28px var(--s3d-sans); }
+.s3d-where-meta { display: block; font: 400 14px/20px var(--s3d-sans); opacity: .9; }
+.s3d-pill {
+  pointer-events: auto; flex: none;
+  height: 40px; padding: 0 16px; border-radius: 9999px;
+  border: 1px solid var(--s3d-paper); color: var(--s3d-paper);
+  background: rgba(2,2,2,.4); backdrop-filter: blur(6px);
+  font: 600 16px/24px var(--s3d-sans);
+}
+.s3d-pill:hover { background: rgba(2,2,2,.65); }
+.s3d-pill:focus-visible { outline-color: var(--s3d-paper); }
+.s3d-fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.s3d-nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px; text-align: center; color: var(--s3d-paper); font: 400 16px/24px var(--s3d-sans); }
+
+.s3d-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.s3d-title { font: 600 20px/28px var(--s3d-sans); margin-bottom: -8px; }
+.s3d-session-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--s3d-ink); color: var(--s3d-paper); border-radius: 16px; padding: 20px;
+}
+.s3d-sc-date, .s3d-sc-meta { font: 400 14px/20px var(--s3d-sans); }
+.s3d-sc-time { font: 600 28px/36px var(--s3d-sans); margin: 4px 0; font-variant-numeric: tabular-nums; }
+.s3d-link { font: 400 16px/24px var(--s3d-sans); text-decoration: underline; text-underline-offset: 3px; }
+.s3d-link--light { color: var(--s3d-paper); }
+.s3d-link--light:focus-visible { outline-color: var(--s3d-paper); }
+
+/* ---------- Plano ---------- */
+.s3d-map { display: flex; flex-direction: column; gap: 0; width: 100%; max-width: 420px; margin: 0 auto; user-select: none; }
+.s3d-screen { display: grid; justify-items: center; gap: 4px; margin-bottom: 8px; font: 400 14px/20px var(--s3d-sans); color: var(--s3d-muted); }
+.s3d-screen::before { content: ""; width: 50%; height: 3px; border-radius: 2px; background: var(--s3d-ink); }
+.s3d-zone {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  margin: 12px 0 4px; font: 400 14px/20px var(--s3d-sans); color: var(--s3d-muted);
+}
+.s3d-zone::before, .s3d-zone::after { content: ""; height: 1px; background: var(--s3d-line); }
+.s3d-row { display: grid; grid-template-columns: var(--s3d-cols); align-items: center; }
+.s3d-rowlbl { font: 400 9px/1 var(--s3d-mono); color: var(--s3d-free); text-align: center; }
+.s3d-aisle { display: block; }
+/* El botón ocupa toda la celda (zona táctil mayor) y dibuja dentro el cuadrito */
+.s3d-seat { display: grid; place-items: center; aspect-ratio: 1 / .9; width: 100%; padding: 1.5px; border-radius: 4px; }
+.s3d-seat i {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  border: 1px solid var(--s3d-free); border-radius: 3px; background: #fff;
+  font: normal 8px/1 var(--s3d-sans); color: var(--s3d-muted);
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.s3d-seat:hover i { background: rgba(2,2,2,.12); }
+.s3d-seat.is-occ { cursor: not-allowed; }
+.s3d-seat.is-occ i { background: var(--s3d-occ); border-color: var(--s3d-occ); color: transparent; }
+.s3d-seat.is-sel i { background: var(--s3d-cycle); border-color: var(--s3d-cycle); color: #fff; }
+.s3d-seat.is-view i { box-shadow: 0 0 0 1.5px var(--s3d-paper), 0 0 0 3px var(--s3d-ink); }
+.s3d-seat:focus-visible { outline-offset: 0; }
+
+.s3d-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin-top: 16px; font: 400 14px/20px var(--s3d-sans); color: var(--s3d-muted); }
+.s3d-legend i { display: inline-grid; place-items: center; width: 14px; height: 13px; margin-right: 6px; vertical-align: -2px; border-radius: 3px; font: normal 8px/1 var(--s3d-sans); font-style: normal; }
+.s3d-k-free, .s3d-k-pmr { border: 1px solid var(--s3d-free); background: #fff; }
+.s3d-k-sel { background: var(--s3d-cycle); }
+.s3d-k-occ { background: var(--s3d-occ); }
+
+/* ---------- Resumen y CTA ---------- */
+.s3d-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border-top: 1px solid var(--s3d-line); padding-top: 20px;
+}
+.s3d-chosen { font: 600 20px/28px var(--s3d-sans); }
+.s3d-hold { font: 400 14px/20px var(--s3d-sans); color: var(--s3d-muted); }
+.s3d-cta {
+  flex: none; height: 56px; padding: 0 40px; border-radius: 9999px;
+  background: var(--s3d-ink); color: var(--s3d-paper);
+  font: 600 16px/24px var(--s3d-sans);
+  transition: transform .15s;
+}
+.s3d-cta:hover:not(:disabled) { transform: translateY(-1px); }
+.s3d-cta:disabled { background: var(--s3d-line); color: #666; cursor: not-allowed; }
+
+/* ---------- Móvil (contenedor < 900 px) ---------- */
+@container s3d (max-width: 899px) {
+  .s3d-layout { display: flex; flex-direction: column; align-items: stretch; }
+  .s3d .s3d-short { display: inline; }
+  .s3d .s3d-long { display: none; }
+  .s3d-session-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 20px; font: 400 16px/24px var(--s3d-sans);
+  }
+  .s3d-stage { position: relative; top: auto; flex: none; border-radius: 0; aspect-ratio: auto; height: 220px; max-height: none; }
+  .s3d-hud { inset: 0; padding: 14px 20px; flex-direction: column; justify-content: space-between; align-items: stretch; }
+  .s3d-hud .s3d-pill { align-self: flex-end; }
+  .s3d-where-title { font-size: 20px; }
+  .s3d-title, .s3d-session-card { display: none; }
+  .s3d-side { padding: 16px 20px 0; gap: 0; }
+  .s3d-summary {
+    position: sticky; bottom: 0; z-index: 2; margin: 24px -20px 0; padding: 16px 20px max(16px, env(safe-area-inset-bottom));
+    background: var(--s3d-paper);
+  }
+  .s3d-chosen { font-size: 18px; line-height: 24px; }
+  .s3d-cta { padding: 0 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s3d *, .s3d *::before, .s3d *::after { transition: none; }
+}
+@media (forced-colors: active) {
+  .s3d-seat.is-sel i { background: Highlight; border-color: Highlight; }
+  .s3d-seat.is-occ i { background: GrayText; }
+}

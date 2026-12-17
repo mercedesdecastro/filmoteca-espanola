@@ -1,0 +1,262 @@
+/* SECCIONES · piezas compartidas de La Filmoteca, El Doré y las sedes
+   (cabecera con foto, título de sección, módulos foto/color, rejilla con filete,
+   horario tipo taquilla, accesibilidad numerada, hitos, newsletter) */
+
+/* Cabecera con foto a sangre y título gigante */
+.s-hero{position:relative;height:min(720px,82svh);min-height:420px;overflow:hidden;background:var(--ink);color:var(--paper)}
+.s-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1 + var(--k,0) * .15));transform-origin:50% 40%}
+.s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
+.s-hero-in{position:absolute;left:var(--pad);right:var(--pad);bottom:32px;z-index:1;display:flex;flex-direction:column;gap:20px}
+.s-hero h1{font:600 clamp(56px,13.9vw,200px)/.86 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.s-hero h1.medio{font-size:clamp(44px,8.9vw,128px);line-height:.92}
+.s-hero p{max-width:56ch;font:400 clamp(17px,1.7vw,24px)/1.35 var(--sans)}
+.s-hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.s-intro{padding:40px var(--pad) 0;max-width:1100px;font:400 clamp(18px,1.7vw,24px)/1.4 var(--sans)}
+
+/* Títulos de sección: mayúsculas 80 / 40 */
+.s-sec{padding:var(--sec) var(--pad) 0}
+.s-sec:last-of-type{padding-bottom:var(--sec)}
+.s-title{font:600 80px/.95 var(--sans);letter-spacing:-.02em;text-transform:uppercase;margin-bottom:48px}
+.s-title.sm{font-size:40px;line-height:1.1}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.s-head .s-title{margin:0}
+.s-lead{font:400 18px/1.5 var(--sans);max-width:60ch;margin:-32px 0 48px}
+
+/* Pestañas (La Filmoteca) */
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink);transition:top .3s var(--ease)}
+body:not(.nav-oculta) .tabs{top:var(--nav)}
+.tabs ul{display:flex;justify-content:space-between;gap:24px;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+.tabs ul::-webkit-scrollbar{display:none}
+.tabs a{display:block;padding:22px 0 18px;font:400 14px/16px var(--mono);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current="true"]{border-color:var(--ink);font-weight:500}
+.tabs a:hover{border-color:var(--line)}
+.panel[hidden]{display:none}
+.panel{animation:panelIn .5s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}}
+
+/* Módulos: foto con texto encima, o bloque de color */
+.mods{display:grid;gap:0;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mod{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:400px;padding:28px 32px;overflow:hidden;color:var(--paper);background:var(--c,var(--ink));outline:1px solid var(--ink);outline-offset:-.5px}
+.mod>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mod:has(>img)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.72) 100%)}
+.mod>*:not(img){position:relative;z-index:2}
+a.mod:hover>img{transform:scale(1.04)}
+.mod.color{color:var(--ink)}
+.mod .tag{position:absolute;top:28px;left:32px;background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.mod.color .tag{background:transparent;border-color:var(--ink)}
+.mod h3{font:600 32px/1.12 var(--sans);letter-spacing:-.02em;max-width:22ch}
+.mod p{font:400 16px/1.45 var(--sans);max-width:44ch}
+.mod .arrow-btn{position:absolute;right:24px;bottom:24px;z-index:2}
+.mod.color .arrow-btn{background:var(--ink);color:var(--paper)}
+.mod:not(.color) .arrow-btn{background:var(--paper);color:var(--ink)}
+.mod:has(.arrow-btn){padding-right:96px}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c3{grid-column:span 3}.c12{grid-column:span 12}
+.mod.tall{min-height:480px}
+
+/* Rejilla foto + bloque de color (pasos) */
+.pasos{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.paso{min-height:520px;outline:1px solid var(--ink);outline-offset:-.5px;overflow:hidden}
+.paso img{width:100%;height:100%;object-fit:cover}
+.paso.txt{background:var(--c);padding:48px;display:flex;flex-direction:column;gap:16px}
+.paso .n{font:600 80px/1 var(--sans)}
+.paso h3{font:600 40px/1.1 var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin-top:auto}
+.paso p{font:400 18px/1.5 var(--sans);max-width:46ch}
+
+/* Antes / después */
+.comp{position:relative;height:min(583px,60vw);overflow:hidden;user-select:none;touch-action:pan-y;--p:50%}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comp .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.comp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--paper);transform:translateX(-1px)}
+.comp .knob{position:absolute;top:50%;left:var(--p);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font:600 22px/1 var(--sans);cursor:ew-resize;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.comp .tag{position:absolute;top:24px;background:var(--amarillo);border-color:var(--amarillo);color:var(--ink)}
+.comp .tag.l{left:24px}.comp .tag.r{right:24px}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comp:has(input:focus-visible) .knob{outline:3px solid var(--amarillo);outline-offset:3px}
+.cap{font:400 16px/1.4 var(--sans);color:var(--text-2);padding:16px 0}
+
+/* Pasos en banda de color */
+.banda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--c,var(--amarillo));padding:24px 0}
+.banda div{padding:4px 24px}
+.banda div+div{border-left:1px solid var(--ink)}
+.banda b{display:block;font:500 14px/20px var(--mono);margin-bottom:6px}
+
+/* Caja de color con CTA (Platfo) */
+.caja{background:var(--c,var(--rosa));padding:48px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.caja h2{font:600 40px/1.1 var(--sans);text-transform:uppercase;letter-spacing:-.02em}
+.caja .arrow-link{display:inline-flex;align-items:center;gap:16px;font:600 16px/24px var(--sans);margin-top:16px}
+
+/* Tarjetas con foto arriba y texto debajo */
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.tj{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper)}
+.tj .im{overflow:hidden;aspect-ratio:452/285;background:var(--ink)}
+.tj .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+a.tj:hover .im img{transform:scale(1.04)}
+.tj .tx{padding:24px 24px 88px;display:flex;flex-direction:column;gap:8px}
+.tj .tx .t-cap{color:var(--text-2)}
+.tj h3{font:600 28px/1.15 var(--sans);letter-spacing:-.02em}
+.tj .arrow-btn{position:absolute;right:20px;bottom:20px}
+.tj.big{grid-column:span 2;grid-row:span 2}
+.tj.big .im{aspect-ratio:auto;flex:1;min-height:420px}
+.tj.big h3{font-size:40px}
+
+/* Horario tipo taquilla */
+.info2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--ink)}
+.info2>*{outline:1px solid var(--ink);outline-offset:-.5px}
+.mapa{position:relative;grid-column:span 8;min-height:400px;overflow:hidden}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapa small{position:absolute;left:16px;bottom:12px;font:400 12px/1 var(--mono);background:var(--paper);padding:4px 6px}
+.dir{grid-column:span 4;background:var(--c);padding:32px;display:flex;flex-direction:column;gap:12px;position:relative}
+.dir h3{font:600 28px/1.2 var(--sans);margin-top:auto}
+.dir .arrow-btn{align-self:flex-end;margin-top:16px}
+.taquilla{grid-column:span 6;background:var(--ink);color:var(--paper);padding:48px 32px 32px;display:flex;flex-direction:column;gap:12px}
+.taquilla .estado{color:var(--paper)}
+.taquilla .estado::before{background:var(--ok-claro,#8CC8B4)}
+.taquilla h3{font:600 64px/1 var(--sans);text-transform:uppercase;letter-spacing:-.02em}
+.taquilla table{width:100%;border-collapse:collapse;margin:16px 0 8px;font:400 14px/20px var(--mono)}
+.taquilla th{text-align:left;font-weight:400;color:#B3B3B3;padding:8px 12px;text-transform:uppercase;font-size:12px}
+.taquilla td{padding:12px;border-top:1px solid #4C4C4C;text-transform:uppercase}
+.taquilla tr.hoy td{background:var(--c);color:var(--ink);border-color:var(--c)}
+.taquilla .nota{font:400 14px/1.5 var(--sans);color:#CFCFCF}
+.lado{grid-column:span 6;padding:48px 32px 32px;background:var(--paper)}
+
+/* Tarifas */
+.tarifas{display:flex;flex-direction:column}
+.tarifa{display:flex;justify-content:space-between;align-items:baseline;padding:16px 24px;background:var(--c)}
+.tarifa b{font:600 80px/1 var(--sans)}
+.tarifa span{font:400 12px/16px var(--mono);text-transform:uppercase}
+.tarifas p{font:400 14px/1.5 var(--sans);padding:16px 0 0}
+
+/* Accesibilidad numerada */
+.acc h3{font:600 40px/1.1 var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin:8px 0 12px}
+.acc>p{font:400 18px/1.45 var(--sans);max-width:56ch}
+.acc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin:28px 0 0;padding:0}
+.acc li b{display:block;font:600 72px/1 var(--sans)}
+.acc li h4{font:600 24px/1.25 var(--sans);margin:4px 0}
+.acc li p{font:400 14px/1.45 var(--sans);color:var(--text-2)}
+.acc .contacto{margin-top:28px;padding-top:16px;border-top:1px solid var(--ink)}
+.acc .contacto a{font:600 24px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;word-break:break-word}
+.foto-acc{grid-column:span 5;position:relative;min-height:520px;overflow:hidden}
+.foto-acc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-acc+.lado{grid-column:span 7}
+
+/* Hitos (historia de la sede) · bento asimétrico; el año en blanco cruza hacia la foto */
+.hitos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);overflow:hidden}
+.hito{display:grid;outline:1px solid var(--ink);outline-offset:-.5px;position:relative}
+.hito.ancho{grid-column:span 4;grid-template-columns:840fr 520fr}
+.hito.mitad{grid-column:span 2;grid-template-columns:1fr 1fr}
+.hito .ph{min-height:460px;position:relative;overflow:hidden}
+.hito .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hito .bl{background:var(--c);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;position:relative;min-height:460px}
+.hito.ancho .bl{min-height:520px}
+.hito .bl.izq{order:-1}
+.hito .yr{font:600 clamp(96px,13.9vw,200px)/.8 var(--sans);letter-spacing:-.04em;color:var(--paper);position:absolute;top:24px;white-space:nowrap;pointer-events:none;z-index:2}
+.hito .bl.izq .yr{left:20px}
+.hito .bl:not(.izq) .yr{left:-.42em}
+.hito h3{font:600 28px/1.2 var(--sans);position:relative}
+.hito.mitad h3{font-size:20px}
+.hito p{font:400 16px/1.45 var(--sans);max-width:46ch;position:relative}
+
+/* Tira de imágenes en movimiento (con pausa) */
+.tira{overflow:hidden;margin-top:24px}
+.tira ul{display:flex;gap:16px;width:max-content;animation:tira 40s linear infinite}
+.tira.pausa ul{animation-play-state:paused}
+.tira li{width:300px}
+.tira img{width:300px;height:225px;object-fit:cover}
+.tira figcaption{font:400 12px/16px var(--mono);text-transform:uppercase;margin-top:8px}
+@keyframes tira{to{transform:translateX(-50%)}}
+.pausar{margin-top:16px}
+
+/* Newsletter compartida */
+.news{padding:var(--sec) var(--pad) 80px}
+.news-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--ink);padding-top:32px}
+.news h3{font:600 28px/36px var(--sans)}
+.news p{margin-top:8px}
+.news form{display:flex;gap:8px;align-items:flex-start}
+.news input{flex:1;height:48px;border:1px solid var(--ink);border-radius:12px;background:var(--paper);padding:0 16px;font:400 16px/24px var(--sans);color:var(--ink);min-width:0}
+.news .ok{margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){.tira ul,.panel{animation:none}}
+@media (max-width:1099px){
+  .c4,.c3{grid-column:span 6}.c8{grid-column:span 12}
+  .tarjetas{grid-template-columns:1fr 1fr}.tj.big{grid-column:span 2;grid-row:auto}
+  .mapa,.dir,.taquilla,.lado,.foto-acc,.foto-acc+.lado{grid-column:span 12}
+}
+@media (max-width:899px){
+  :root{--pad:20px;--sec:72px}
+  .s-hero{height:560px;min-height:0}
+  .s-hero-in{bottom:24px}
+  .s-title{font-size:40px;line-height:1.05;margin-bottom:24px}
+  .s-head{flex-direction:column;align-items:flex-start;margin-bottom:24px}
+  .s-lead{margin:-8px 0 24px}
+  .tabs ul{justify-content:flex-start;gap:20px}
+  .mods{grid-template-columns:1fr}.c4,.c6,.c8,.c3,.c12{grid-column:auto}
+  .mod{min-height:340px;padding:20px}
+  .mod .tag{top:20px;left:20px}
+  .mod h3{font-size:26px}
+  .pasos{grid-template-columns:1fr}
+  .paso{min-height:0}.paso:not(.txt){aspect-ratio:4/3}
+  .paso.txt{padding:24px 20px 32px;order:0}
+  .pasos .paso:nth-child(4n+3){order:0}
+  .paso .n{font-size:56px}.paso h3{font-size:32px;margin-top:24px}
+  .banda{grid-template-columns:1fr}.banda div+div{border-left:0;border-top:1px solid var(--ink);padding-top:12px;margin-top:12px}
+  .caja{padding:28px 20px}.caja h2{font-size:32px}
+  .tarjetas{grid-template-columns:1fr}.tj.big{grid-column:auto}.tj.big .im{min-height:0;aspect-ratio:4/3}.tj.big h3{font-size:28px}
+  .taquilla{padding:32px 20px}.taquilla h3{font-size:40px}.lado{padding:32px 20px}
+  .dir{padding:24px 20px}.mapa{min-height:260px}
+  .tarifa b{font-size:56px}
+  .acc h3{font-size:32px}.acc ol{grid-template-columns:1fr}.acc li b{font-size:56px}
+  .foto-acc{min-height:320px}
+  .hitos{grid-template-columns:1fr}
+  .hito.ancho,.hito.mitad{grid-column:auto;grid-template-columns:1fr}
+  .hito .bl.izq{order:0}
+  .hito .ph{min-height:240px}
+  .hito .bl,.hito.ancho .bl{min-height:0;padding:72px 20px 24px}
+  .hito .yr{font-size:112px;top:-56px}
+  .hito:nth-child(odd) .yr{left:auto!important;right:12px!important}
+  .hito:nth-child(even) .yr{right:auto!important;left:12px!important}
+  .tira li,.tira img{width:220px}.tira img{height:165px}
+  .news-in{grid-template-columns:1fr;gap:24px}.news form{flex-direction:column;align-items:stretch}
+}
+/* newsletter como en la Home del Figma (559:120): título en mayúsculas y sin filete */
+.news-h{font:600 40px/48px var(--sans);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:24px}
+.news-h+.news-in{border-top:0;padding-top:0}
+@media (max-width:899px){.news-h{font-size:32px;line-height:36px}}
+
+/* Sedes v5 (Figma 711:1424 / 714:25): años en negro, alineados como en el diseño */
+.hito.ancho.hizq{grid-template-columns:520fr 840fr}
+.hito.ancho .bl{min-height:520px}
+.hito.mitad .bl,.hito.mitad .ph{min-height:464px}
+.hito .yr{color:var(--ink);font-size:160px;line-height:1;top:24px;letter-spacing:-.04em}
+.hito.mitad .yr{font-size:80px}
+.hito .bl .yr{left:24px!important;right:auto}
+.hito .bl.al-r .yr{left:auto!important;right:24px}
+.hito h3{font-size:32px;line-height:40px}
+.hito.mitad h3{font-size:24px;line-height:30px}
+.hito p{font-size:18px;line-height:24px}
+.hito.mitad p{font-size:14px;line-height:20px}
+.dir{color:var(--ink)}
+@media (max-width:899px){
+  .hito .yr,.hito.mitad .yr{font-size:72px;top:16px}
+  .hito .bl,.hito.ancho .bl,.hito.mitad .bl{min-height:0;padding:104px 20px 24px}
+  .hito.mitad .ph{min-height:240px}
+  .hito .bl .yr{left:20px!important}
+  .hito .bl.al-r .yr{left:auto!important;right:20px!important}
+  .hito h3,.hito.mitad h3{font-size:24px;line-height:30px}
+}
+/* móvil de las sedes (Figma 711:1671 / 714:272): el año, en blanco, cabalga el corte foto/bloque */
+.taquilla .dc{display:none}
+@media (max-width:899px){
+  .taquilla .dl{display:none}.taquilla .dc{display:inline}
+  .taquilla td,.taquilla th{white-space:nowrap;font-size:12px}
+  .hito .bl,.hito.ancho .bl,.hito.mitad .bl{padding:56px 20px 24px}
+  .hito .yr,.hito.mitad .yr{color:var(--paper);font-size:88px;line-height:1;top:-48px}
+  .hito .bl .yr{left:-4px!important;right:auto!important}
+  .hito:nth-child(odd) .bl .yr{left:auto!important;right:-4px!important}
+  .hito .bl.izq{order:2}
+  .s-sec .mods .mod.color{min-height:300px}
+}
+@media (max-width:899px){
+  .hito.ancho,.hito.mitad,.hito.ancho.hizq{grid-template-columns:1fr!important}
+  .hito:nth-child(odd) .bl .yr{left:-4px!important;right:auto!important}
+  .hito:nth-child(even) .bl .yr{left:auto!important;right:-4px!important}
+}

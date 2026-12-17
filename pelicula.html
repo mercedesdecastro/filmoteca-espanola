@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha de película · Cine Doré · Filmoteca Española</title>
+<meta name="claude:search" content="Web de la Filmoteca Española y el Cine Doré: cartelera de diciembre, fichas de película, colecciones y compra de entradas con plano 3D de la sala. Diseño editorial en blanco y negro con colores por ciclo.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pelicula.css">
+</head>
+<body data-page="pelicula">
+<main id="main">
+  <!-- Cabecera · fotograma a sangre -->
+  <header class="f-hero" id="fHero">
+    <div class="f-hero-img"><img id="heroImg" alt=""></div>
+    <div class="f-hero-copy">
+      <h1 id="fTitle"></h1>
+      <p class="f-cycle" id="fCycle"></p>
+    </div>
+  </header>
+
+  <!-- Cuerpo: dirección, reparto, sinopsis, datos + tarjeta de entradas -->
+  <section class="f-body">
+    <div class="f-info" id="fInfo"></div>
+    <aside class="f-tix" id="fTix" aria-label="Entradas"></aside>
+  </section>
+
+  <!-- Tráiler -->
+  <section class="f-trailer" id="trailer" aria-label="Tráiler"></section>
+
+  <!-- Galería de fotogramas -->
+  <section class="f-gal" id="gal" aria-label="Fotogramas"></section>
+
+  <!-- Cartel original -->
+  <section class="f-poster" id="poster" aria-label="Cartel original"></section>
+
+  <!-- Sigue descubriendo -->
+  <section class="f-more" aria-labelledby="h-more">
+    <div class="f-more-head"><h2 class="t-display" id="h-more">Sigue descubriendo</h2><a class="btn btn-secondary" href="cartelera.html">Ver toda la cartelera</a></div>
+    <div class="rail" id="moreRail"></div>
+  </section>
+
+  <!-- Barra fija de entradas (móvil) -->
+  <div class="f-bar" id="fBar"></div>
+
+  <!-- Visor de fotogramas -->
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Fotograma ampliado" hidden>
+    <button class="lb-close" id="lbClose">Cerrar ✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Anterior">←</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Siguiente">→</button>
+  </div>
+</main>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/imagenes.js"></script>
+<script src="assets/js/fichas.js"></script>
+<script src="assets/js/sitio.js"></script>
+<script src="assets/js/pelicula.js"></script>
+</body>
+</html>

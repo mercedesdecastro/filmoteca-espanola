@@ -1,0 +1,518 @@
+/* LA FILMOTECA · piezas propias (lo común está en secciones.css) */
+.estado.pasada::before{background:var(--border)}
+.primer{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);border:1px solid var(--ink)}
+.primer-tx{background:var(--c);padding:40px;display:flex;flex-direction:column;gap:16px;justify-content:flex-end}
+.primer-tx h3{font:600 40px/1.1 var(--sans);text-transform:uppercase;letter-spacing:-.02em}
+.primer img{width:100%;height:100%;object-fit:cover;min-height:480px;background:#000}
+.arrow-link{display:inline-flex;align-items:center;gap:16px;font:600 16px/24px var(--sans)}
+.pieza{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:48px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:40px}
+.pieza img{width:100%;aspect-ratio:430/625;object-fit:cover}
+.pieza h3{font:600 80px/1 var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin:16px 0 8px}
+.pieza .t-blg{margin-top:16px;max-width:52ch}
+.links-arch{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+@media (max-width:899px){
+  .primer{grid-template-columns:1fr}.primer-tx{padding:24px 20px}.primer img{min-height:0;aspect-ratio:4/3}
+  .pieza{grid-template-columns:1fr;gap:24px}.pieza h3{font-size:48px}
+}
+
+/* Exposiciones: filtros y estados (texto + color semántico) */
+.expo-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.expo-filtros .chip{min-height:44px;font-size:15px}
+.estado-x{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:4px 12px;border-radius:999px;font:600 14px/20px var(--sans);color:#fff}
+.estado-x.ahora{background:var(--ok)}
+.estado-x.proximamente{background:var(--info)}
+.estado-x.pasada{background:var(--error)}
+#expos .ex{animation:expoIn .35s var(--ease) both}
+@keyframes expoIn{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){#expos .ex{animation:none}}
+
+/* Exposiciones como el Figma (454:3993): rejilla con filete, imagen + bloque de color, fecha en Mono, flecha 44 */
+.ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:1px;padding:1px;background:var(--ink);margin-top:16px}
+.ex{position:relative;display:flex;flex-direction:column;background:var(--c);color:var(--ink);text-decoration:none;min-width:0}
+.ex[hidden]{display:none}
+.ex.big{grid-column:1/3;grid-row:1/3}
+.ex.v{grid-column:3;grid-row:1}.ex.n{grid-column:3;grid-row:2}
+.ex .im{position:relative;flex:1;min-height:411px;overflow:hidden;background:var(--ink-2)}
+.ex.v .im,.ex.n .im{min-height:373px}
+.ex.big .im{min-height:943px}
+.ex .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ex:hover .im img{transform:scale(1.03)}
+.ex .tx{display:flex;flex-direction:column;gap:16px;padding:24px;min-height:158px;justify-content:flex-end}
+.ex.big .tx{padding:32px;min-height:197px}
+.ex .f{font:500 14px/18px var(--mono);text-transform:uppercase}
+.ex .tb{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ex h3{font:600 32px/1.1 var(--sans);letter-spacing:-.01em;margin:0}
+.ex-ar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 20px/1 var(--sans);transition:transform .3s var(--ease)}
+.ex-ar:hover{transform:scale(1.08)}
+.ex-grid.filtrada{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ex-grid.filtrada .ex{grid-column:auto;grid-row:auto}
+.ex-grid.filtrada .ex .im,.ex-grid.filtrada .ex.big .im{min-height:373px;flex:none;height:373px}
+@media (max-width:899px){
+  .ex-grid,.ex-grid.filtrada{grid-template-columns:1fr}
+  .ex,.ex.big,.ex.v,.ex.n{grid-column:auto;grid-row:auto}
+  .ex .im,.ex.big .im{min-height:0;height:240px;flex:none}
+  .ex.big .tx{padding:24px}
+  .ex h3{font-size:24px}
+}
+/* Archivo como el Figma (1362:6400) */
+#archivo .primer{border:0;background:var(--ink);grid-template-columns:500px minmax(0,1fr);height:640px}
+#archivo .primer-tx{padding:40px}
+#archivo .primer-tx h3{font:600 32px/40px var(--sans);text-transform:none;letter-spacing:-.01em}
+#archivo .primer-tx p{font:400 18px/24px var(--sans)}
+#archivo .primer img{padding:32px 32px 32px 48px;min-height:0;object-fit:cover;height:640px}
+#archivo .primer-tx .arrow-link{align-self:flex-end}
+#archivo .tira figcaption{text-transform:none;text-align:left}
+#archivo .pieza{border:1px solid var(--ink);padding:0;gap:48px;align-items:end}
+#archivo .pieza img{width:425px;height:625px;aspect-ratio:auto}
+#archivo .pieza>div{padding:0 48px 32px 0}
+#archivo .pieza h3{font:600 32px/40px var(--sans);text-transform:none;letter-spacing:-.01em;margin:0 0 16px}
+#archivo .pieza .t-cap{font:400 12px/16px var(--mono);color:var(--text-2);text-transform:none;letter-spacing:0}
+#archivo .pieza .t-blg{font:400 18px/24px var(--sans);margin-top:16px}
+#archivo .links-arch{justify-content:flex-end}
+@media (max-width:899px){
+  #archivo .primer{grid-template-columns:1fr;height:auto}
+  #archivo .primer img{height:auto;aspect-ratio:4/3;padding:16px}
+  #archivo .pieza{grid-template-columns:1fr;gap:16px}
+  #archivo .pieza img{width:100%;height:auto;aspect-ratio:425/625}
+  #archivo .pieza>div{padding:0 16px 24px}
+  #archivo .links-arch{justify-content:flex-start}
+}
+/* Biblioteca como el Figma (454:4839) */
+.bib-intro{display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}
+.bib-h{font:600 28px/36px var(--sans);letter-spacing:-.01em;margin-bottom:16px}
+.bib-intro p{font:400 16px/24px var(--sans)}
+.bib-intro img{width:100%;height:418px;object-fit:cover}
+.bib-cards{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-top:48px}
+.bib-c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;min-height:320px;padding:24px;background:var(--c);color:var(--ink);text-decoration:none}
+.bib-c+.bib-c{border-left:1px solid var(--ink)}
+.bib-c h3{font:600 28px/36px var(--sans);letter-spacing:-.01em}
+.bib-c p{font:400 16px/24px var(--sans);padding-right:64px}
+.bib-c .arrow-btn{position:absolute;right:24px;bottom:16px;width:48px;height:48px}
+@media (max-width:899px){
+  .bib-intro{grid-template-columns:1fr;gap:20px}.bib-intro img{height:240px}
+  .bib-cards{grid-template-columns:1fr;margin-top:24px}.bib-c+.bib-c{border-left:0;border-top:1px solid var(--ink)}
+  .bib-c{min-height:220px}.bib-c h3{font-size:24px;line-height:30px}
+}
+/* Visitar como el Figma (454:5121): tres filas de 410, sin título ni etiquetas */
+.visitar-g{grid-auto-rows:410px}
+.visitar-g .mod{min-height:410px}
+.visitar-g .mod.color:nth-child(3){grid-column:span 4}
+@media (max-width:899px){
+  .visitar-h{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;display:block;font:700 48px/48px var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin-bottom:32px}
+  .visitar-g{grid-auto-rows:auto;grid-template-columns:1fr}
+  .visitar-g .mod{grid-column:auto!important;min-height:0}
+  .visitar-g .mod.c8{height:240px;padding:0}
+  .visitar-g .mod.color{min-height:400px;padding:24px 24px 88px}
+  .visitar-g .mod:nth-child(1){order:1}.visitar-g .mod:nth-child(2){order:2}.visitar-g .mod:nth-child(4){order:3}.visitar-g .mod:nth-child(3){order:4}.visitar-g .mod:nth-child(5){order:5}.visitar-g .mod:nth-child(6){order:6}
+}
+
+/* ---------- Actividades (Figma 454:5403 / móvil) ---------- */
+.act-cab{padding-top:0}
+.peques{display:grid;grid-template-columns:minmax(0,901px) 443px;justify-content:space-between;align-items:end}
+.peq-t{font:700 80px/80px var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin-bottom:24px}
+.peq-p{font:400 24px/31px var(--sans);max-width:760px;margin-bottom:24px}
+.gratis{background:var(--amarillo);padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px;height:146px;justify-content:flex-end}
+.gratis b{font:600 64px/64px var(--sans);letter-spacing:-.02em}
+.gratis span{font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.act-h{font:700 40px/48px var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin-bottom:48px}
+.edades{display:flex;gap:8px;margin-bottom:48px}
+.edades .chip{min-height:48px;padding:0 20px;font-size:16px}
+.acts-row{display:flex;gap:16px;overflow-x:auto;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scrollbar-width:none}
+.acts-row::-webkit-scrollbar{display:none}
+.ta{flex:0 0 300px;display:flex;flex-direction:column}
+.ta[hidden]{display:none}
+.ta .im{height:220px;overflow:hidden;background:var(--ink)}
+.ta .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ta:hover .im img{transform:scale(1.04)}
+.ta .tx{position:relative;height:200px;background:var(--c);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.ta .k{font:400 13px/18px var(--mono);white-space:nowrap}
+.ta h3{font:600 30px/34px var(--sans);letter-spacing:-.03em;padding-right:44px}
+.ta .arrow-btn{position:absolute;right:24px;bottom:24px}
+.doc-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.doc-fotos img{width:100%;height:240px;object-fit:cover}
+.doc-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.dm{position:relative;border:1px solid #e8e6e0;padding:24px 24px 88px;min-height:239px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.dm h3{font:600 32px/40px var(--sans);letter-spacing:-.02em}
+.dm p{font:400 16px/24px var(--sans);max-width:400px}
+.dm .arrow-btn{position:absolute;right:24px;bottom:24px}
+.flip{display:grid;grid-template-columns:minmax(0,880px) 320px;justify-content:space-between;background:var(--rosa);padding:40px 40px 40px 40px;align-items:center;min-height:374px}
+.flip-tx{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.flip-tx h3{font:700 40px/48px var(--sans);text-transform:uppercase;letter-spacing:-.02em}
+.flip-tx p{font:400 18px/24px var(--sans);margin-top:-8px}
+.flip-tx .btn{min-height:60px;padding:0 32px}
+.flip-libro{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hoja{position:relative;width:300px;height:200px;background:var(--paper);border:1px solid var(--ink);box-shadow:3px -3px 0 var(--paper),4px -4px 0 var(--ink),7px -7px 0 var(--paper),8px -8px 0 var(--ink);overflow:hidden;margin-top:8px}
+.hoja{perspective:900px}
+.hoja .pg{position:absolute;inset:0;background:var(--paper)}
+.hoja .pg.gira{transform-origin:0 50%;backface-visibility:hidden;z-index:2}
+.hoja .pg.gira.pasa{animation:pasaHoja .11s cubic-bezier(.4,0,.6,1) both}
+@keyframes pasaHoja{0%{transform:rotateY(0);box-shadow:none}60%{box-shadow:-8px 0 14px rgba(0,0,0,.18)}100%{transform:rotateY(-110deg);box-shadow:none;opacity:.6}}
+.hoja .num{position:absolute;top:12px;right:14px;font:400 12px/1 var(--mono);color:#555}
+.hoja .suelo{position:absolute;left:18px;right:18px;bottom:22px;border-top:2px solid var(--ink)}
+.hoja .bola{position:absolute;left:40px;bottom:24px;width:28px;height:22px;border-radius:50%;background:var(--ink)}
+.btn-sm2{min-height:48px;padding:0 24px}
+.juego-banda{background:#191919;color:var(--paper);margin-top:var(--sec);padding:96px var(--pad) 96px}
+.juego{display:grid;grid-template-columns:minmax(0,520px) minmax(0,760px);justify-content:space-between;align-items:center}
+.juego-tx h3{font:500 40px/44px var(--sans);letter-spacing:-.01em;margin-bottom:24px}
+.juego-tx .jl{font:400 14px/18px var(--mono);text-transform:uppercase;margin-bottom:24px}
+.juego-tx .jp{font:400 18px/27px var(--sans)}
+.tambor{height:40px;background:repeating-linear-gradient(90deg,transparent 0 10px,#555 10px 16px,transparent 16px 28px) center/100% 22px no-repeat;margin:0 8px}
+.visor{position:relative;background:#000;aspect-ratio:760/569;overflow:hidden;padding:16px 32px}
+.visor img{width:100%;height:100%;object-fit:cover;border-radius:12px;filter:sepia(.6)}
+.visor .v-top,.visor .v-tit{position:absolute;left:12px;font:400 12px/16px var(--mono);text-transform:uppercase;background:rgba(40,40,40,.85);padding:5px 10px;border-radius:9999px}
+.visor .v-top{top:12px}.visor .v-tit{bottom:12px}
+.v-ctrl{display:flex;align-items:center;gap:16px;margin-top:28px}
+.v-ctrl .btn{min-height:48px;padding:0 24px}
+.v-ctrl span{font:400 12px/16px var(--mono);text-transform:uppercase}
+@media (max-width:1099px){ .peques,.flip,.juego{grid-template-columns:1fr;gap:32px} }
+@media (max-width:899px){
+  .peq-t{font-size:40px;line-height:44px}.peq-p{font-size:18px;line-height:24px}
+  .gratis{height:auto}
+  .act-h{font-size:32px;line-height:38px;margin-bottom:24px}
+  .edades{margin-bottom:24px;flex-wrap:wrap}
+  .doc-fotos{display:none}
+  .doc-mods{grid-template-columns:1fr}
+  .dm h3{font-size:26px;line-height:32px}
+  .flip{padding:32px 20px}
+  .juego-banda{padding:72px var(--pad)}
+  .juego-tx h3{font-size:32px;line-height:38px}
+}
+.v-ctrl .pp{width:12px;height:14px;border-left:5px solid currentColor;border-right:5px solid currentColor}
+.v-ctrl .pl{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+
+/* ---------- Tienda / Publicaciones (Figma 454:5848) ---------- */
+.tienda-g{display:grid;grid-template-columns:468fr 420fr 1px 468fr;grid-template-columns:minmax(0,468fr) minmax(0,420fr) minmax(0,468fr);grid-template-rows:440px 400px;gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.tienda-g .t1{grid-column:1 / span 2}
+.tg-f{overflow:hidden;background:var(--ink)}
+.tg-f img{width:100%;height:100%;object-fit:cover}
+.tg-m{position:relative;background:var(--c);padding:24px 24px 24px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px}
+.tg-m h3{font:600 32px/40px var(--sans);letter-spacing:-.02em}
+.tg-m p{font:400 16px/24px var(--sans);max-width:330px;min-height:48px}
+.tg-m .arrow-btn{position:absolute;right:24px;bottom:24px}
+@media (max-width:899px){
+  .tienda-g{grid-template-columns:1fr;grid-template-rows:none}
+  .tienda-g .t1{grid-column:auto}
+  .tg-f{height:240px}
+  .tg-m{min-height:240px;padding-bottom:88px}
+  .tg-m h3{font-size:26px;line-height:32px}
+}
+.tienda-sec{padding-top:0}
+/* piezas solo móvil / solo escritorio de Actividades (Figma 454:8324) */
+.m-only{display:none}
+@media (max-width:899px){
+  .d-only{display:none!important}
+  span.m-only{display:inline}
+  .m-only.sub,.plant-cap{display:block}
+  div.m-only,p.m-only,a.m-only{display:block}
+  a.arrow-btn.m-only{display:inline-flex}
+  #actividades:not([hidden]){display:flex;flex-direction:column}
+  #actividades .act-cab{order:1}#actividades .act-edad{order:2}#actividades .juego-banda{order:3}#actividades .flip-sec{order:4}#actividades .act-doc{order:5}
+  .act-cab{padding-top:var(--sec)}
+  .peques{gap:24px}
+  .peq-t{font-size:48px;line-height:52px;margin-bottom:16px}
+  .gratis b{font-size:48px;line-height:48px}
+  .act-h{font:600 28px/32px var(--sans);text-transform:none;letter-spacing:-.01em;margin-bottom:24px}
+  .edad-m h3{font:600 20px/26px var(--sans)}
+  .edad-m p,.edad-nota{font:400 12px/18px var(--mono);text-transform:uppercase;color:var(--text-2)}
+  .edad-m{margin-bottom:24px}
+  .edades{flex-wrap:nowrap;gap:8px;margin-bottom:24px}
+  .edades .chip{flex:1;min-height:48px;padding:0 8px;font-size:14px;justify-content:center}
+  .edad-nota{margin-bottom:24px}
+  .acts-row{gap:8px}
+  .ta{flex-basis:280px}
+  .ta .im{height:180px}
+  .ta .tx{height:206px;justify-content:flex-start;padding:48px 24px 24px;gap:8px}
+  .ta .k{white-space:normal;font-size:14px;text-transform:uppercase}
+  .ta h3{font-size:20px;line-height:24px;padding-right:0;max-width:170px}
+  .ta .sub{font:400 12px/16px var(--mono);text-transform:uppercase;margin-top:auto;max-width:160px}
+  .juego-banda{margin-top:var(--sec);padding:48px var(--pad)}
+  .juego-tx h3{font-size:28px;line-height:34px;margin-bottom:12px}
+  .juego-tx .jl{margin-bottom:12px}.juego-tx .jp{font-size:16px;line-height:24px}
+  .visor{padding:8px 12px}
+  .flip{padding:24px;gap:24px}
+  .flip-tx{gap:16px}
+  .flip-tx h3{font:600 28px/34px var(--sans);text-transform:none}
+  .flip-tx p{font-size:16px;line-height:24px;margin:0}
+  .plant-m{align-self:flex-end}
+  .plant-cap{font:400 12px/16px var(--mono);text-transform:uppercase}
+  .flip-libro{align-items:flex-start;padding:0 7px}
+  .hoja{width:270px;height:180px}
+  #pasar{background:var(--ink);color:var(--paper);border:0}
+  .doc-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+  .doc-fotos img{height:auto;aspect-ratio:1}
+  .doc-mods{gap:8px}
+  .dm{padding:24px 24px 88px}
+  .dm h3{font-size:28px;line-height:34px}
+}
+.plant-m{display:inline-flex!important;align-items:center;justify-content:center}
+.tienda-h{display:none}
+.tg-f{position:relative}
+@media (max-width:899px){
+  .tienda-sec{padding-top:var(--sec)}
+  .tienda-h{display:block;font:600 40px/44px var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin-bottom:32px}
+  .tienda-g .t1{order:1}.tienda-g .t2{order:2}.tienda-g .t3{order:3}.tienda-g .t6{order:4;display:block}.tienda-g .t5{order:5}
+  .tg-f{height:285px}
+  .tg-f img{height:285px}
+  .tg-cap{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;font:400 12px/16px var(--sans);color:var(--paper);background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .tg-m{min-height:300px}
+}
+/* La Filmoteca móvil (Figma 454:7433) */
+@media (max-width:899px){
+  .lf-intro{padding:16px var(--pad) 72px}
+  .lf-cap{font:400 12px/18px var(--mono);text-transform:uppercase;color:var(--text-2);margin-bottom:24px}
+  .lf-ent{font:400 18px/26px var(--sans);margin-bottom:32px}
+  .lf-cifras{border:1px solid var(--ink)}
+  .lf-cifras div{background:var(--c);padding:24px 24px 20px;display:flex;flex-direction:column;gap:16px}
+  .lf-cifras div+div{border-top:1px solid var(--ink)}
+  .lf-cifras b{font:600 48px/48px var(--sans);letter-spacing:-.02em}
+  .lf-cifras span{font:400 12px/16px var(--mono);text-transform:uppercase}
+  .tabs ul{flex-wrap:wrap;column-gap:20px;row-gap:0}
+  .tabs a{padding:14px 0 10px}
+  .qh-ent{font:400 18px/26px var(--sans);margin:-8px 0 32px}
+  .recorrido{display:grid;grid-template-columns:1fr 1fr;margin-bottom:32px}
+  .recorrido a{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:var(--c);font:600 18px/24px var(--sans)}
+  .recorrido i{font:400 14px/1 var(--mono);font-style:normal}
+  .pasos .paso:nth-child(1){order:1}.pasos .paso:nth-child(2){order:2}.pasos .paso:nth-child(4){order:3}.pasos .paso:nth-child(3){order:4}
+  .pasos .paso:nth-child(5){order:5}.pasos .paso:nth-child(6){order:6}.pasos .paso:nth-child(8){order:7}.pasos .paso:nth-child(7){order:8}
+  .pasos .paso:nth-child(7){--c:var(--verde-claro)!important;background:var(--verde-claro)}
+  .paso:not(.txt){aspect-ratio:auto}
+  .paso:not(.txt) img{height:240px}
+  .paso figcaption{font:400 12px/18px var(--mono);text-transform:uppercase;padding:8px 12px 12px;color:var(--text-2);background:var(--paper)}
+  .paso .n{display:none}
+  .paso h3{margin-top:0;font-size:36px;line-height:38px}
+  .paso.txt{padding:24px 24px 32px}
+  .paso p{font-size:16px;line-height:24px}
+  .paso .dato{display:block;border-top:1px solid var(--ink);padding-top:12px;font:500 13px/18px var(--mono);text-transform:uppercase}
+  a.dato{text-decoration:underline}
+}
+@media (max-width:899px){ div.recorrido{display:grid} figcaption.m-only{display:block} }
+/* 16 dic (Mercedes): menos espacio entre «La Filmoteca en casa» y la newsletter */
+#que-hacemos > .s-sec:last-child{padding-bottom:0}
+main:has(#que-hacemos:not([hidden])) .news{padding-top:64px}
+@media (max-width:899px){ main:has(#que-hacemos:not([hidden])) .news{padding-top:48px} }
+.dm{justify-content:flex-end;padding-right:96px}
+.dm .arrow-btn{bottom:24px}
+.dm{padding-bottom:24px}
+
+/* 16 dic noche (Mercedes): títulos de las tarjetas de Actividades al tamaño del resto de la web (28 / 24) */
+.ta h3,.dm h3{font:600 28px/1.2 var(--sans);letter-spacing:-.02em}
+@media (max-width:899px){ .dm h3{font-size:24px;line-height:30px} .ta h3{font-size:20px;line-height:24px} }
+
+/* =====================================================================
+   16 dic noche: La Filmoteca más compacta en ordenador (≈ 80 %). Solo medidas y espacios;
+   todo va acotado a esta página para no tocar El Doré ni las sedes. Móvil sin cambios.
+   ===================================================================== */
+@media (min-width:900px){
+  body[data-page="la-filmoteca"]{--sec:72px}
+  /* cabecera y pestañas */
+  [data-page="la-filmoteca"] .s-hero{height:min(560px,64svh);min-height:380px}
+  [data-page="la-filmoteca"] .s-hero h1{font-size:clamp(56px,10vw,150px)}
+  [data-page="la-filmoteca"] .tabs a{padding:16px 0 13px}
+  /* títulos de sección */
+  [data-page="la-filmoteca"] .s-title.sm{font-size:32px;margin-bottom:32px}
+  [data-page="la-filmoteca"] .s-head{margin-bottom:32px}
+  /* Qué hacemos */
+  [data-page="la-filmoteca"] .paso{min-height:400px}
+  [data-page="la-filmoteca"] .paso.txt{padding:36px;gap:12px}
+  [data-page="la-filmoteca"] .paso .n{font-size:56px}
+  [data-page="la-filmoteca"] .paso h3{font-size:32px}
+  [data-page="la-filmoteca"] .paso p{font-size:16px}
+  [data-page="la-filmoteca"] .comp{height:min(460px,45vw)}
+  [data-page="la-filmoteca"] .banda{padding:18px 0}
+  [data-page="la-filmoteca"] .caja{padding:36px}
+  [data-page="la-filmoteca"] .caja h2{font-size:32px}
+  /* Exposiciones */
+  [data-page="la-filmoteca"] .ex-grid{margin-top:8px}
+  [data-page="la-filmoteca"] .ex .im{min-height:320px}
+  [data-page="la-filmoteca"] .ex.v .im,[data-page="la-filmoteca"] .ex.n .im{min-height:290px}
+  [data-page="la-filmoteca"] .ex.big .im{min-height:680px}
+  [data-page="la-filmoteca"] .ex .tx{padding:20px;gap:12px;min-height:130px}
+  [data-page="la-filmoteca"] .ex.big .tx{padding:28px;min-height:160px}
+  [data-page="la-filmoteca"] .ex h3{font-size:26px}
+  [data-page="la-filmoteca"] .ex-grid.filtrada .ex .im,[data-page="la-filmoteca"] .ex-grid.filtrada .ex.big .im{min-height:290px;height:290px}
+  /* Archivo */
+  [data-page="la-filmoteca"] .mod{min-height:320px;padding:24px 28px}
+  [data-page="la-filmoteca"] .mod h3{font-size:26px}
+  [data-page="la-filmoteca"] .mod:has(.arrow-btn){padding-right:88px}
+  [data-page="la-filmoteca"] #archivo .primer{grid-template-columns:400px minmax(0,1fr);height:500px}
+  [data-page="la-filmoteca"] #archivo .primer-tx{padding:32px}
+  [data-page="la-filmoteca"] #archivo .primer-tx h3{font-size:28px;line-height:36px}
+  [data-page="la-filmoteca"] #archivo .primer-tx p{font-size:16px;line-height:24px}
+  [data-page="la-filmoteca"] #archivo .primer img{height:500px;padding:24px 24px 24px 36px}
+  [data-page="la-filmoteca"] #archivo .pieza{gap:36px}
+  [data-page="la-filmoteca"] #archivo .pieza img{width:320px;height:470px}
+  [data-page="la-filmoteca"] #archivo .pieza>div{padding:0 36px 24px 0}
+  [data-page="la-filmoteca"] #archivo .pieza h3{font-size:28px;line-height:36px}
+  [data-page="la-filmoteca"] #archivo .pieza .t-blg{font-size:16px;line-height:24px}
+  [data-page="la-filmoteca"] .links-arch{margin-top:24px}
+  [data-page="la-filmoteca"] .tira li,[data-page="la-filmoteca"] .tira img{width:240px}
+  [data-page="la-filmoteca"] .tira img{height:180px}
+  /* Biblioteca */
+  [data-page="la-filmoteca"] .bib-intro{grid-template-columns:340px minmax(0,1fr);gap:36px}
+  [data-page="la-filmoteca"] .bib-h{font-size:24px;line-height:32px}
+  [data-page="la-filmoteca"] .bib-intro img{height:320px}
+  [data-page="la-filmoteca"] .bib-cards{margin-top:32px}
+  [data-page="la-filmoteca"] .bib-c{min-height:240px}
+  [data-page="la-filmoteca"] .bib-c h3{font-size:24px;line-height:32px}
+  /* Visitar */
+  [data-page="la-filmoteca"] .visitar-g{grid-auto-rows:320px}
+  [data-page="la-filmoteca"] .visitar-g .mod{min-height:320px}
+  /* Actividades */
+  [data-page="la-filmoteca"] .peques{grid-template-columns:minmax(0,760px) 360px}
+  [data-page="la-filmoteca"] .peq-t{font-size:56px;line-height:60px;margin-bottom:20px}
+  [data-page="la-filmoteca"] .peq-p{font-size:19px;line-height:27px;margin-bottom:20px}
+  [data-page="la-filmoteca"] .gratis{height:120px;padding:20px}
+  [data-page="la-filmoteca"] .gratis b{font-size:52px;line-height:52px}
+  [data-page="la-filmoteca"] .act-h{font-size:32px;line-height:40px;margin-bottom:32px}
+  [data-page="la-filmoteca"] .edades{margin-bottom:32px}
+  [data-page="la-filmoteca"] .ta{flex-basis:260px}
+  [data-page="la-filmoteca"] .ta .im{height:180px}
+  [data-page="la-filmoteca"] .ta .tx{height:170px;padding:20px}
+  [data-page="la-filmoteca"] .ta .arrow-btn{right:20px;bottom:20px;width:48px;height:48px}
+  [data-page="la-filmoteca"] .ta h3,[data-page="la-filmoteca"] .dm h3{font-size:24px}
+  [data-page="la-filmoteca"] .doc-fotos img{height:190px}
+  [data-page="la-filmoteca"] .dm{min-height:190px}
+  [data-page="la-filmoteca"] .flip{grid-template-columns:minmax(0,760px) 300px;padding:32px;min-height:300px}
+  [data-page="la-filmoteca"] .flip-tx{gap:20px}
+  [data-page="la-filmoteca"] .flip-tx h3{font-size:32px;line-height:40px}
+  [data-page="la-filmoteca"] .flip-tx p{font-size:16px}
+  [data-page="la-filmoteca"] .flip-tx .btn{min-height:52px}
+  [data-page="la-filmoteca"] .hoja{width:270px;height:180px}
+  [data-page="la-filmoteca"] .juego-banda{padding:72px var(--pad)}
+  [data-page="la-filmoteca"] .juego{grid-template-columns:minmax(0,460px) minmax(0,620px)}
+  [data-page="la-filmoteca"] .juego-tx h3{font-size:32px;line-height:38px}
+  [data-page="la-filmoteca"] .juego-tx .jp{font-size:16px;line-height:24px}
+  /* Tienda */
+  [data-page="la-filmoteca"] .tienda-g{grid-template-rows:340px 310px}
+  [data-page="la-filmoteca"] .tg-m{gap:16px}
+  [data-page="la-filmoteca"] .tg-m h3{font-size:26px;line-height:32px}
+}
+/* Monitor grande: el contenido no se estira más allá de 1440 px (centrado); los fondos siguen a sangre */
+@media (min-width:1600px){
+  [data-page="la-filmoteca"] .s-sec,[data-page="la-filmoteca"] .tabs ul,[data-page="la-filmoteca"] .news{max-width:calc(1440px + 2 * var(--pad));margin-inline:auto}
+  [data-page="la-filmoteca"] .juego{max-width:1440px;margin-inline:auto}
+  [data-page="la-filmoteca"] .acts-row{margin-right:0;padding-right:0}
+}
+
+/* 16 dic noche: Exposiciones más compacta y alineada en ordenador.
+   La tarjeta grande ya no tiene alto propio: su imagen rellena lo que ocupan las dos de la derecha,
+   así los bordes inferiores coinciden siempre. Los títulos ceden sitio a la flecha y no se salen. */
+@media (min-width:900px){
+  [data-page="la-filmoteca"] #exposiciones .s-title.sm{margin-bottom:24px}
+  [data-page="la-filmoteca"] .expo-filtros{margin-bottom:16px}
+  [data-page="la-filmoteca"] .ex-grid{margin-top:0}
+  [data-page="la-filmoteca"] .ex .im{flex:1 1 auto;min-height:240px}
+  [data-page="la-filmoteca"] .ex.v .im,[data-page="la-filmoteca"] .ex.n .im{min-height:220px}
+  [data-page="la-filmoteca"] .ex.big .im{min-height:0}
+  [data-page="la-filmoteca"] .ex .tx{flex:none;gap:10px;padding:18px 20px 20px;min-height:116px}
+  [data-page="la-filmoteca"] .ex.big .tx{padding:24px 28px 26px;min-height:132px}
+  [data-page="la-filmoteca"] .ex .f{font-size:13px;line-height:17px}
+  [data-page="la-filmoteca"] .ex .tb{align-items:flex-end;gap:16px}
+  [data-page="la-filmoteca"] .ex h3{flex:1 1 auto;min-width:0;font-size:22px;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+  [data-page="la-filmoteca"] .ex.big h3{font-size:28px;max-width:26ch}
+  [data-page="la-filmoteca"] .ex-ar{width:40px;height:40px;font-size:18px}
+  [data-page="la-filmoteca"] .ex-grid.filtrada .ex .im,[data-page="la-filmoteca"] .ex-grid.filtrada .ex.big .im{min-height:240px;height:240px}
+}
+/* portátil pequeño: a tres columnas las tarjetas quedan demasiado estrechas, así que pasan a dos */
+@media (min-width:900px) and (max-width:1199px){
+  [data-page="la-filmoteca"] .ex-grid,[data-page="la-filmoteca"] .ex-grid.filtrada{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-page="la-filmoteca"] .ex.big{grid-column:1 / -1;grid-row:auto}
+  [data-page="la-filmoteca"] .ex.big .im{min-height:340px}
+  [data-page="la-filmoteca"] .ex.v,[data-page="la-filmoteca"] .ex.n{grid-column:auto;grid-row:auto}
+  [data-page="la-filmoteca"] .ex-grid.filtrada .ex.big{grid-column:auto}
+}
+
+/* 17 dic · solo móvil: cabecera solo con el título (sin introducción ni cifras) para que las pestañas
+   lleguen antes; pestañas en una sola fila deslizable, legibles y con la activa bien marcada */
+@media (max-width:899px){
+  [data-page="la-filmoteca"] .lf-intro{display:none!important}
+  [data-page="la-filmoteca"] .s-hero{height:300px}
+  [data-page="la-filmoteca"] .tabs ul{flex-wrap:nowrap;justify-content:flex-start;gap:26px;row-gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:0 var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  [data-page="la-filmoteca"] .tabs li{flex:none;scroll-snap-align:start}
+  [data-page="la-filmoteca"] .tabs li:last-child{padding-right:28px}
+  [data-page="la-filmoteca"] .tabs a{padding:16px 0 12px;font:500 13px/16px var(--mono);letter-spacing:.03em;color:var(--text-2);border-bottom:3px solid transparent}
+  [data-page="la-filmoteca"] .tabs a[aria-current="true"]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+}
+
+/* 17 dic · móvil y ordenador */
+/* «Colecciones fílmicas»: la foto trae franjas negras a los lados; se amplía desde el centro (misma proporción,
+   sin deformar) hasta que la imagen llena el recuadro */
+[data-page="la-filmoteca"] #archivo a.mod[href="#archivo-primer-cine"]>img{transform:scale(1.34);transform-origin:50% 50%}
+[data-page="la-filmoteca"] #archivo a.mod[href="#archivo-primer-cine"]:hover>img{transform:scale(1.39)}
+/* «El pisito»: bloque más pequeño y menos aire entre cartel, título y texto */
+@media (min-width:900px){
+  [data-page="la-filmoteca"] #archivo .pieza{grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:860px}
+  [data-page="la-filmoteca"] #archivo .pieza img{width:260px;height:382px}
+  [data-page="la-filmoteca"] #archivo .pieza>div{padding:0 28px 22px 0}
+  [data-page="la-filmoteca"] #archivo .pieza h3{margin:0 0 8px}
+  [data-page="la-filmoteca"] #archivo .pieza .t-blg{margin-top:10px}
+  [data-page="la-filmoteca"] .links-arch{max-width:860px}
+}
+@media (max-width:899px){
+  [data-page="la-filmoteca"] #archivo .pieza{grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:end;padding:12px}
+  [data-page="la-filmoteca"] #archivo .pieza img{width:120px;height:176px;aspect-ratio:auto}
+  [data-page="la-filmoteca"] #archivo .pieza>div{padding:0 0 4px}
+  [data-page="la-filmoteca"] #archivo .pieza h3{font-size:24px;line-height:30px;margin:0 0 6px}
+  [data-page="la-filmoteca"] #archivo .pieza .t-blg{font-size:16px;line-height:22px;margin-top:8px}
+}
+/* Actividades: más aire entre el título y la primera tarjeta; «Entrada gratuita» va junto al horario y puede ocupar dos líneas */
+[data-page="la-filmoteca"] .ta .k{white-space:normal}
+/* margen encima del primer título de Actividades: en escritorio no tenía ninguno y quedaba pegado a las pestañas */
+[data-page="la-filmoteca"] #actividades .act-cab{padding-top:64px}
+@media (max-width:899px){ [data-page="la-filmoteca"] #actividades .act-cab{padding-top:88px} }
+@media (min-width:900px){
+  [data-page="la-filmoteca"] .act-edad .act-h{margin-bottom:44px}
+  [data-page="la-filmoteca"] .act-edad .edades{margin-bottom:44px}
+}
+@media (max-width:899px){
+  [data-page="la-filmoteca"] .act-edad .act-h{margin-bottom:32px}
+  [data-page="la-filmoteca"] .act-edad .edad-nota{margin-bottom:32px}
+}
+
+/* =====================================================================
+   17 dic · «La elección de la semana» (Archivo): cabecera, tarjeta a todo el ancho y franja de búsqueda.
+   Todo va acotado a #archivo-pieza.
+   ===================================================================== */
+#archivo-pieza .ew-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 24px;margin-bottom:24px}
+#archivo-pieza .ew-head .s-title{margin:0}
+#archivo-pieza .ew-tag{font:500 13px/18px var(--mono);text-transform:uppercase;letter-spacing:.03em}
+#archivo-pieza .ew-card{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);border:1px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden}
+#archivo-pieza .ew-img{position:relative;background:var(--ink-2)}
+#archivo-pieza .ew-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#archivo-pieza .ew-body{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:40px 48px;min-width:0}
+#archivo-pieza .ew-mono{font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--text-2)}
+#archivo-pieza .ew-t{font:800 clamp(48px,6vw,96px)/.92 var(--sans);text-transform:uppercase;letter-spacing:-.03em;margin:14px 0 16px;overflow-wrap:break-word}
+#archivo-pieza .ew-mid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+#archivo-pieza .ew-lead{font:400 20px/1.4 var(--sans)}
+#archivo-pieza .ew-why{font:400 15px/1.5 var(--sans);color:var(--text-2);margin-top:16px}
+#archivo-pieza .ew-ficha{display:grid;grid-template-columns:1fr 1fr;align-self:start;margin:0;border-top:1px solid var(--ink)}
+#archivo-pieza .ew-ficha>div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+#archivo-pieza .ew-ficha>div:nth-last-child(-n+2){border-bottom:0}
+#archivo-pieza .ew-ficha dt{font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.02em;color:var(--text-2)}
+#archivo-pieza .ew-ficha dd{margin:4px 0 0;font:600 16px/22px var(--sans)}
+#archivo-pieza .ew-foot{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;border-top:1px solid var(--ink);padding-top:24px}
+#archivo-pieza .ew-link{font:600 16px/24px var(--sans);text-decoration:underline;text-underline-offset:4px}
+#archivo-pieza .ew-link:hover{text-decoration-thickness:2px}
+#archivo-pieza .ew-busca{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:24px;padding:28px 32px;background:#fabe41;border-radius:16px}
+#archivo-pieza .ew-busca h3{font:600 24px/1.25 var(--sans)}
+#archivo-pieza .ew-busca p{font:400 16px/24px var(--sans);margin-top:4px}
+#archivo-pieza .ew-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
+#archivo-pieza .ew-busca .btn-secondary{border-color:var(--ink)}
+@media (max-width:999px){
+  #archivo-pieza .ew-mid{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:719px){
+  #archivo-pieza .ew-card{grid-template-columns:1fr}
+  #archivo-pieza .ew-img{aspect-ratio:430/625;max-height:70vh}
+  #archivo-pieza .ew-body{padding:24px 20px;gap:28px}
+  #archivo-pieza .ew-busca{flex-direction:column;align-items:stretch;padding:24px 20px}
+  #archivo-pieza .ew-acts{flex-direction:column;align-items:stretch}
+  #archivo-pieza .ew-acts .btn{width:100%;max-width:100%;height:auto;min-height:52px;padding:10px 20px;white-space:normal;text-align:center;line-height:1.25}
+}
+/* sin esquinas redondeadas; los dos botones de «¿Buscas otra película?», del mismo ancho y alto */
+#archivo-pieza .ew-card,#archivo-pieza .ew-busca{border-radius:0}
+#archivo-pieza .ew-acts .btn{min-height:52px;padding:0 24px}
+@media (min-width:720px){
+  #archivo-pieza .ew-acts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+  #archivo-pieza .ew-acts .btn{width:100%}
+}

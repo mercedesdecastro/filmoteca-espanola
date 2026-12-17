@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filmoteca Española · web</title>
+<meta name="claude:search" content="Web de la Filmoteca Española y el Cine Doré: cartelera de diciembre, fichas de película, colecciones y compra de entradas con plano 3D de la sala. Diseño editorial en blanco y negro con colores por ciclo.">
+<meta name="description" content="Cine clásico, independiente y de autor en el Cine Doré de Madrid. Cartelera, colecciones y entradas desde 3 €.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="index">
+<main id="main" class="home">
+
+  <!-- 4.1 Hero · paneles apilados: un panel por película; al hacer scroll cada uno sube y tapa al anterior.
+       Los paneles los escribe home.js a partir de su lista HERO; el efecto es solo CSS (position: sticky). -->
+  <section class="apila" id="hero" aria-label="Películas destacadas"></section>
+
+  <!-- 4.3 Hoy en el Doré -->
+  <section class="hoy" aria-labelledby="h-hoy">
+    <div class="hoy-head">
+      <h2 class="t-xl" id="h-hoy">Hoy en el Doré</h2>
+      <div class="side">
+        <p class="fecha" id="hoyFecha"></p>
+        <div class="chips" role="group" aria-label="Elegir día">
+          <button class="chip" data-r="hoy" aria-pressed="true">Hoy</button>
+          <button class="chip" data-r="manana" aria-pressed="false">Mañana</button>
+          <button class="chip" data-r="semana" aria-pressed="false">Esta semana</button>
+        </div>
+      </div>
+    </div>
+    <div class="rail" id="hoyRail"></div>
+    <p class="hoy-ind" id="hoyInd" aria-hidden="true"></p>
+    <a class="btn btn-secondary" href="cartelera.html">Ver toda la cartelera</a>
+  </section>
+
+  <!-- 4.4 ¿Qué te apetece ver? -->
+  <section class="animo" id="apetece" aria-labelledby="h-animo">
+    <h2 class="t-xl" id="h-animo">¿Qué te apetece ver?</h2>
+    <p class="intro">Elige qué te apetece y encuentra tu próxima sesión en el Doré.</p>
+    <div class="animo-chips" id="animoChips" role="group" aria-label="Estados de ánimo"></div>
+    <div class="animo-grid" id="animoGrid" aria-live="polite"></div>
+  </section>
+
+  <!-- 4.5 Colecciones y universo Filmoteca (Figma 253:2133 / 76:570) -->
+  <section class="uni">
+    <div class="uni-col">
+      <div class="uni-head"><h2 class="h40">Colecciones</h2><p class="lead">Películas agrupadas por directores, temas y épocas.</p></div>
+      <div class="bento">
+        <div class="b-door">
+          <div class="txt">
+            <h3 class="h40">9 formas<br>de mirar.</h3>
+            <p>De Eastwood y Leone al cine mapuche. Nueve universos por descubrir este mes.</p>
+            <a class="btn btn-paper" href="colecciones.html">Ver colecciones</a>
+          </div>
+          <nav class="idx" id="idx" aria-label="Las nueve colecciones"></nav>
+        </div>
+        <div class="b-right">
+          <a class="b-row" href="coleccion.html?c=dolar">
+            <span class="ph"><img src="assets/img/films/la-muerte-tenia-un-precio/mubi.jpg" alt="Fotograma de La muerte tenía un precio (Sergio Leone, 1965)" loading="lazy"></span>
+            <span class="b-card" style="--c:var(--amarillo)"><span class="h">Leone en pantalla grande</span><span class="p">Los tres westerns del dólar, como se vieron en los sesenta.</span><span class="arrow-btn" aria-hidden="true">→</span></span>
+          </a>
+          <a class="b-row inv" href="coleccion.html?c=jr">
+            <span class="b-card" style="--c:var(--verde-claro)"><span class="h">Cuentos gamberros de Navidad</span><span class="p">Gratis a menores de 18 años</span><span class="arrow-btn" aria-hidden="true">→</span></span>
+            <span class="ph"><img src="assets/img/films/le-pere-noel-est-une-ordure/mubi.jpg" alt="Fotograma de Le Père Noël est une ordure (Jean-Marie Poiré, 1982)" loading="lazy"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="uni-col">
+      <div class="uni-head"><h2 class="h40">Mucho más que una película</h2><p class="lead ink">El cine también se guarda, se restaura y se vive.</p></div>
+      <div class="web">
+        <article class="w-fil">
+          <img src="assets/img/sitio/primer-cine.jpg" alt="" loading="lazy">
+          <h3 class="h40">Conservamos el cine español desde 1953</h3>
+          <a class="btn btn-paper btn-48" href="la-filmoteca.html">Conócenos</a>
+        </article>
+        <article class="w-dore">
+          <h3>C/ Santa Isabel 3<br>Metro Antón Martín<br>De martes a domingo</h3>
+          <a class="btn btn-paper btn-48" href="el-dore.html#visita">Cómo llegar</a>
+          <svg class="fachada" viewBox="0 0 148 104" fill="none" stroke="#F7F5F0" stroke-width=".97" stroke-linejoin="round" aria-hidden="true"><path d="M6.66 97.125H141.34"/><path d="M15.725 25.9H132.275V97.125H15.725Z"/><path d="M11.84 25.9H136.16M15.725 22.015H132.275L124.505 14.245H23.495L15.725 22.015Z"/><path d="M57.165 14.245C68.388 6.475 79.612 6.475 90.835 14.245"/><path d="M49.395 31.08H98.605V38.85H49.395Z"/><path d="M61.05 97.125V72.52C61.05 65.37 66.85 59.57 74 59.57C81.15 59.57 86.95 65.37 86.95 72.52V97.125"/><path d="M24.79 66.045V50.505C24.79 46.93 27.69 44.03 31.265 44.03C34.84 44.03 37.74 46.93 37.74 50.505V66.045ZM110.26 66.045V50.505C110.26 46.93 113.16 44.03 116.735 44.03C120.31 44.03 123.21 46.93 123.21 50.505V66.045Z"/><path d="M24.79 90.65V76.405H37.74V90.65M110.26 90.65V76.405H123.21V90.65"/><path d="M42.92 25.9V97.125M105.08 25.9V97.125"/><circle cx="74" cy="54.39" r="5.83"/><circle cx="74" cy="54.39" r="2.59"/></svg>
+        </article>
+        <article class="w-tar" aria-label="Tarifas">
+          <p><b>3 €</b><span>General</span></p><p><b>2 €</b><span>Reducida</span></p><p><b>0 €</b><span>Menores de 18</span></p>
+        </article>
+        <article class="w-pla">
+          <h3>La Filmoteca en casa: cine online</h3>
+          <a class="btn btn-primary btn-48" href="https://platfo.es/home" target="_blank" rel="noopener">Ver en Platfo<span class="sr"> (se abre en otra pestaña)</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.6 Newsletter -->
+  <section class="news" aria-labelledby="h-news">
+    <h2 class="h40" id="h-news">Nuestra newsletter</h2>
+    <div class="news-in">
+      <div><h3>El programa del mes, cada mes.</h3><p>Ciclos, estrenos de restauraciones y planes en el Doré. Te puedes dar de baja cuando quieras.</p></div>
+      <div>
+        <form id="newsForm" novalidate>
+          <label class="sr" for="email">Tu correo electrónico</label>
+          <input id="email" type="email" autocomplete="email" placeholder="Tu correo electrónico" required>
+          <button class="btn btn-primary" type="submit">Suscribirme</button>
+        </form>
+        <p class="estado ok" id="newsOk" hidden role="status">Listo: te llegará el programa de enero.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.2 Cine vivo (Figma 555:5496 / 555:5510) -->
+  <section class="vivo" id="vivo" aria-label="Cine vivo">
+    <div class="stack" id="stack"><h2 class="base">Cine vivo.</h2></div>
+    <p id="claim">Peliculones de antes. Planazos de ahora.</p>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/imagenes.js"></script>
+<script src="assets/js/sitio.js"></script>
+<script src="assets/js/fichas.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

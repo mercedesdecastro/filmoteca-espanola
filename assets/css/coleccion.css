@@ -1,0 +1,135 @@
+/* PÁGINA DE COLECCIÓN · el color de la colección llega en --c (body) */
+.cl-back{padding:16px var(--pad)}
+.cl-back .btn{min-height:48px;padding:0 24px}
+.cl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);min-height:466px;background:var(--c)}
+.cl-hero.izq{grid-template-columns:minmax(0,580px) minmax(0,1fr)}
+.cl-hero.izq .cl-hero-img{order:-1}
+.cl-hero-txt{display:flex;flex-direction:column;align-items:flex-start;padding:40px var(--pad) 40px}
+.cl-title{font:600 clamp(48px,5.6vw,80px)/.95 var(--sans);text-transform:uppercase;letter-spacing:-.02em;margin:40px 0 auto;padding-bottom:32px}
+.cl-sub{font:600 24px/30px var(--sans);margin-bottom:32px}
+.cl-hero-img{position:relative;overflow:hidden;min-height:300px}
+.cl-hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* entrada de la cabecera, una sola vez */
+.cl-title,.cl-sub,.cl-hero-txt .t-cap,.cl-hero-txt .btn{animation:clIn .8s var(--ease) both}
+.cl-sub{animation-delay:.12s}.cl-hero-txt .btn{animation-delay:.2s}
+.cl-hero-img img{animation:clImg 1.2s var(--ease) both}
+@keyframes clIn{from{opacity:0;transform:translateY(28px)}}
+@keyframes clImg{from{transform:scale(1.12);clip-path:inset(0 0 0 100%)}}
+.cl-hero.izq .cl-hero-img img{animation-name:clImgI}
+@keyframes clImgI{from{transform:scale(1.12);clip-path:inset(0 100% 0 0)}}
+
+.cl-intro{padding:40px var(--pad) 0;display:flex;flex-direction:column;gap:64px}
+.cl-txt{max-width:1180px;display:flex;flex-direction:column;gap:12px}
+.cl-txt h2{font:600 clamp(28px,3vw,40px)/1.1 var(--sans)}
+.cl-ctx{display:grid;grid-template-columns:minmax(0,580px) minmax(0,1fr);gap:32px;align-items:start}
+.cl-ctx img{width:100%;aspect-ratio:580/250;object-fit:cover}
+.cl-ctx > div{padding-top:24px;display:flex;flex-direction:column;gap:20px}
+.cl-ctx-f{font:600 clamp(20px,2vw,28px)/1.25 var(--sans);max-width:22em}
+
+.cl-h2{font:600 clamp(36px,4vw,56px)/1.05 var(--sans);margin-bottom:48px}
+.cl-pelis{padding:var(--sec) var(--pad) 0}
+.cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pf{display:flex;flex-direction:column;background:var(--c)}
+.pf-img{position:relative;display:block;aspect-ratio:2/3;max-height:600px;overflow:hidden;background:#111}
+.pf-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease),transform .8s var(--ease)}
+.pf-img .b{opacity:0}
+.pf:hover .pf-img .b,.pf:focus-within .pf-img .b{opacity:1;transform:scale(1.03)}
+.pf-info{display:flex;flex-direction:column;gap:6px;padding:20px 20px 32px;flex:1}
+.pf h3{font:600 clamp(22px,2vw,28px)/1.1 var(--sans)}
+.pf h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.pf .m,.pf .v{font:400 15px/20px var(--sans)}
+.pf .w{font:600 17px/22px var(--sans);margin-top:auto;padding-top:24px}
+.pf .btn{margin-top:16px;width:100%}
+
+.cl-sigue{padding:72px var(--pad) 0}
+.cl-caja{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr auto;gap:12px 40px;align-items:end;padding:40px 32px}
+.cl-caja h2{grid-column:1/-1;font:600 clamp(26px,2.6vw,36px)/1.1 var(--sans)}
+.cl-caja p{font:400 17px/24px var(--sans)}
+.cl-rel{padding:72px var(--pad) var(--sec)}
+.cl-rel .cl-h2{font-size:clamp(28px,3vw,40px);margin-bottom:28px}
+.cl-rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.rel{display:grid;grid-template-columns:250px 1fr;min-height:216px;background:var(--c);overflow:hidden}
+.rel img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.rel:hover img{transform:scale(1.05)}
+.rel-txt{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:20px 24px 24px}
+.rel-n{font:600 clamp(22px,2.2vw,32px)/1.05 var(--sans);text-transform:uppercase}
+.rel .arrow-btn{align-self:flex-end;width:48px;height:48px}
+
+@media (max-width:899px){
+  .cl-hero,.cl-hero.izq{grid-template-columns:1fr;min-height:0}
+  .cl-hero.izq .cl-hero-img{order:0}
+  .cl-hero-img{min-height:0;aspect-ratio:4/3}
+  .cl-title{margin:24px 0 16px;padding:0}
+  .cl-ctx{grid-template-columns:1fr;gap:16px}
+  .cl-ctx > div{padding-top:0}
+  .cl-pelis{padding-top:72px}
+  .cl-h2{margin-bottom:24px}
+  .cl-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);gap:16px;scrollbar-width:none}
+  .pf{flex:none;width:78vw;max-width:360px;scroll-snap-align:start}
+  .cl-caja{grid-template-columns:1fr;padding:32px 24px}
+  .cl-caja .btn{justify-self:start}
+  .cl-rel{padding-bottom:72px}
+  .cl-rel-grid{grid-template-columns:1fr;gap:16px}
+  .rel{grid-template-columns:140px 1fr;min-height:160px}
+}
+@media (prefers-reduced-motion:reduce){.cl-title,.cl-sub,.cl-hero-txt .t-cap,.cl-hero-txt .btn,.cl-hero-img img{animation:none}}
+
+/* Móvil exacto al Figma «Colección móvil» (583:605 …): foto arriba, bloque de color, contexto y fichas en horizontal */
+.cl-ctx-m{display:none}
+@media (max-width:899px){
+  .cl-back{padding:16px 18px}
+  .cl-back .btn{width:100%;height:48px;min-height:48px;border-width:1.5px;font:600 16px/24px var(--sans);justify-content:center}
+  .cl-hero,.cl-hero.izq{display:flex;flex-direction:column-reverse;min-height:0;margin-top:0}
+  .cl-hero-img{height:220px;flex:none}
+  .cl-hero-img img{height:100%}
+  .cl-hero-txt{padding:12px 18px 27px;min-height:200px;gap:2px;justify-content:flex-start}
+  .cl-hero-txt .t-cap,.cl-hero-txt .btn{display:none}
+  .cl-title{font:700 32px/38px var(--sans);letter-spacing:-.01em}
+  .cl-sub{font:400 18px/22px var(--sans);margin-top:auto}
+  .cl-intro{display:block;padding:11px 18px 0}
+  .cl-txt{display:none}
+  .cl-ctx{display:block;margin:0}
+  .cl-ctx img{width:100%;height:115px;aspect-ratio:auto;object-fit:cover}
+  .cl-ctx>div{display:none}
+  .cl-ctx-m{display:block;font:600 21px/26px var(--sans);margin-top:11px}
+  .cl-pelis{padding:30px 18px 111px}
+  .cl-h2{font:700 33px/40px var(--sans);letter-spacing:-.02em;margin-bottom:10px}
+  .cl-grid{display:flex;flex-direction:column;gap:16px;overflow:visible;margin:0;padding:0}
+  .pf{position:relative;display:grid;grid-template-columns:132px 1fr;column-gap:10px;align-items:start;width:auto;min-width:0;padding:12px 12px 77px;background:var(--c);flex:none}
+  .pf-img{width:132px;height:196px;aspect-ratio:auto}
+  .pf-info{display:flex;flex-direction:column;gap:7px;padding:0;background:none;min-height:0}
+  .pf-info h3{font:600 20px/24px var(--sans);margin:0}
+  .pf-info .m,.pf-info .w{font:400 13px/16px var(--sans);margin:0}
+  .pf-info .m+.w{margin-top:-7px!important}
+  .pf-info .estado{font:400 13px/16px var(--sans);margin-top:14px}
+  .pf-info .estado::before{display:none}
+  .pf-info .btn{position:absolute;left:12px;right:12px;bottom:17px;width:auto;height:48px;min-height:48px;font:600 16px/19px var(--sans);margin:0}
+  .cl-sigue,.cl-rel{display:none}
+}
+
+/* 17 dic: carteles sin franjas blancas (contenedor 2:3 del color de la colección; imagen que cubre y se amplía un 6 %) */
+.pf-img{aspect-ratio:2/3;padding:0;border:0;margin:0;background:var(--c)}
+.pf-img img{display:block;object-fit:cover;transform:scale(1.06);transform-origin:50% 50%}
+.pf:hover .pf-img .b,.pf:focus-within .pf-img .b{transform:scale(1.12)}
+.pf-info{margin-top:0}
+@media (max-width:899px){ .pf-img{aspect-ratio:auto} }
+
+/* 17 dic: fichas de película a la misma escala que las tarjetas del resto de la web (220 px de ancho).
+   Mismo diseño (cartel 2:3 entero arriba, bloque de color debajo); caben las que quepan por fila.
+   Las fichas de una fila se igualan en altura y el botón queda abajo. */
+@media (min-width:900px){
+  .cl-grid{grid-template-columns:repeat(auto-fill,220px);justify-content:start;gap:40px 28px;max-width:none}
+  .pf-img{max-height:none}
+  .pf-info{gap:5px;padding:11px 14px 20px}
+  .pf h3{font-size:18px;line-height:23px}
+  .pf .m,.pf .v{font-size:14px;line-height:19px}
+  .pf .w{font-size:15px;line-height:20px;padding-top:14px}
+  .pf .estado{font-size:13px;line-height:17px}
+  .pf .btn{margin-top:10px;min-height:44px;font-size:15px;padding:0 10px}
+}
+@media (max-width:899px){
+  .pf{grid-template-columns:116px 1fr;padding:11px 11px 72px}
+  .pf-img{width:116px;height:172px}
+  .pf-info h3{font-size:18px;line-height:22px}
+  .pf-info .btn{left:11px;right:11px;bottom:14px;height:46px;min-height:46px;font-size:15px}
+}

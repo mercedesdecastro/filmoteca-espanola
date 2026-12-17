@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Doré · Filmoteca Española</title>
+<meta name="claude:search" content="El Cine Doré de Madrid, la sala de la Filmoteca Española: su historia desde 1912 contada como una película, la programación de hoy, horario de taquilla, tarifas, accesibilidad, cómo llegar y sus espacios.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/secciones.css">
+<link rel="stylesheet" href="assets/css/el-dore.css">
+</head>
+<body data-page="el-dore">
+<main id="main" style="padding-top:0">
+
+  <!-- Inicio · entras en la sala 3D (CSS 3D, sin librerías) a medida que bajas: se abren las cortinas,
+       avanzas por el pasillo, te sientas y empieza la sesión. El movimiento sale del progreso del scroll. -->
+  <section class="sala-scroll" id="salaScroll" aria-label="Cine Doré: entra en la sala">
+    <div class="sala" id="sala">
+    <div class="sala-cam">
+      <div class="sala-tilt" id="salaTilt">
+        <div class="sala-esc">
+          <div class="s3-pared s3-izq" aria-hidden="true"></div>
+          <div class="s3-pared s3-der" aria-hidden="true"></div>
+          <div class="s3-suelo" aria-hidden="true"></div>
+          <div class="s3-pantalla"><img id="salaFoto" src="assets/img/films/el-seductor/mubi.jpg" alt="En pantalla: un fotograma de la programación de hoy"></div>
+          <div class="s3-butacas" id="salaButacas" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sala-luz" aria-hidden="true"></div>
+    <div class="sala-vin" aria-hidden="true"></div>
+    <div class="sala-haz" aria-hidden="true"><i style="left:38%;top:70%;animation-delay:0s"></i><i style="left:47%;top:55%;animation-delay:-2s"></i><i style="left:55%;top:78%;animation-delay:-4s"></i><i style="left:43%;top:40%;animation-delay:-6s"></i><i style="left:60%;top:48%;animation-delay:-8s"></i><i style="left:51%;top:66%;animation-delay:-10s"></i><i style="left:35%;top:52%;animation-delay:-12s"></i><i style="left:64%;top:62%;animation-delay:-5s"></i></div>
+    <div class="sala-grano" aria-hidden="true"></div>
+    <div class="sala-tit">
+      <h1 class="sala-t" tabindex="-1">Nos vemos en la sala</h1>
+    </div>
+    <div class="sala-acts"><a class="btn btn-paper" href="cartelera.html">Ver la programación de hoy</a><a class="btn btn-ghost" href="#visita">Planifica tu visita</a></div>
+    <div class="cortinas" aria-hidden="true"><div class="cortina izq"></div><div class="cortina der"></div><div class="bambalina"></div></div>
+    <div class="sala-intro"><p class="sala-k">Cine Doré · desde 1923</p><p class="sala-desliza" aria-hidden="true">Desliza para entrar ↓</p></div>
+    <button class="sala-saltar" id="salaSaltar" type="button">Saltar la entrada</button>
+    </div>
+  </section>
+
+  <!-- (retirada) visita con scroll de la versión anterior -->
+  <section class="tour" id="tour" aria-label="Visita al Doré: llegas y entras" hidden>
+    <span class="ancla" id="llegas"></span><span class="ancla" id="entras"></span>
+    <div class="tour-stage" id="tourStage">
+      <div class="t-escena" data-e="fachada"><img id="tourPoster" src="assets/img/sitio/dore-fachada.jpg" alt="Fachada modernista roja y blanca del Cine Doré" fetchpriority="high"></div>
+      <div class="t-escena" data-e="puerta" hidden><img src="assets/img/sitio/dore-puerta.jpg" alt="La Sala 1 vista desde la puerta entreabierta: techo azul, telón y el rótulo Cine Doré" loading="lazy"></div>
+      <div class="t-escena" data-e="taquilla" hidden><img src="assets/img/sitio/dore-taquilla.jpg" alt="Una espectadora pregunta en la ventanilla de la taquilla del Cine Doré" loading="lazy"></div>
+      <div class="t-escena" data-e="sala" hidden><img src="assets/img/sitio/dore-sala-1.jpg" alt="Escenario de la Sala 1 del Cine Doré con el telón cerrado" loading="lazy"></div>
+      <canvas id="tourCanvas" aria-hidden="true"></canvas>
+      <div class="t-corte" id="tourCorte" aria-hidden="true"></div>
+
+      <div class="t-llegas" id="tLlegas">
+        <h1>El Doré</h1>
+        <p>Uno de los cines más antiguos de Madrid. Pasa, la función está a punto de empezar.</p>
+        <div class="acts"><a class="btn btn-paper" href="cartelera.html">Ver cartelera</a><a class="btn btn-ghost" href="#entras" id="tEmpezar">Empezar la visita</a></div>
+      </div>
+      <p class="t-pie" data-e="puerta">Puerta de la Sala 1 © Filmoteca Española</p>
+      <p class="t-rotulo" id="tTaquilla">Taquilla · 3 € la entrada · de 17:00 a 20:00</p>
+      <p class="t-pie" data-e="taquilla">Taquilla del Cine Doré © Filmoteca Española</p>
+      <div class="t-sala" id="tSala">
+        <p class="tx">La Sala 1 reconstruye el Salón Doré de 1912.</p>
+        <p class="cr">Sala 1 recreada en 3D a partir de fotos del Doré</p>
+      </div>
+      <p class="t-pista" id="tPista"><span class="d-only">Arrastra para mirar</span><span class="m-only">Desliza a los lados para mirar</span></p>
+      <p class="t-carga" id="tCarga" hidden>Abriendo el Doré · <span>0</span> %</p>
+      <a class="t-saltar" id="tSaltar" href="#historia">Saltar la visita</a>
+    </div>
+    <!-- Versión fija (movimiento reducido, sin WebGL o ahorro de datos) -->
+    <div class="tour-fijo" aria-label="Entras">
+      <figure><img src="assets/img/sitio/dore-puerta.jpg" alt="" loading="lazy"><figcaption>Puerta de la Sala 1 © Filmoteca Española</figcaption></figure>
+      <figure><img src="assets/img/sitio/dore-taquilla.jpg" alt="" loading="lazy"><figcaption>Taquilla · 3 € la entrada · de 17:00 a 20:00</figcaption></figure>
+      <figure><img src="assets/img/sitio/dore-sala-1.jpg" alt="" loading="lazy"><figcaption>La Sala 1 reconstruye el Salón Doré de 1912.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 02 Entras · 03 La historia: una película en 6 escenas -->
+  <section class="d-historia" id="historia" aria-roledescription="carrusel" aria-label="La historia del Doré">
+    <div class="pantalla">
+      <figure class="escena" id="escena">
+        <div class="ph"><img id="hImg" src="" alt=""></div>
+        <figcaption class="t-cap" id="hCap"></figcaption>
+      </figure>
+      <div class="rotulo" aria-live="polite"><b id="hAno"></b><div><h2 id="hTit"></h2><p id="hTxt"></p></div></div>
+      <div class="h-ctrl">
+        <button class="h-btn" id="hPrev" aria-label="Escena anterior"><i class="hc">←</i> <span>Anterior</span></button>
+        <ol class="h-linea" id="hLinea"></ol>
+        <button class="h-btn" id="hNext" aria-label="Escena siguiente"><span>Siguiente</span> <i class="hc">→</i></button>
+      </div>
+    </div>
+    <div class="butacas" aria-hidden="true"></div>
+  </section>
+
+  <!-- 04 Hoy en el Doré -->
+  <section class="hoy" id="hoy" aria-labelledby="h-hoy">
+    <div class="hoy-head">
+      <h2 class="t-xl" id="h-hoy">Hoy en el Doré</h2>
+      <div class="side">
+        <p class="fecha" id="hoyFecha"></p>
+        <div class="chips" role="group" aria-label="Elegir día">
+          <button class="chip" data-r="hoy" aria-pressed="true">Hoy</button>
+          <button class="chip" data-r="manana" aria-pressed="false">Mañana</button>
+          <button class="chip" data-r="semana" aria-pressed="false">Esta semana</button>
+        </div>
+      </div>
+    </div>
+    <div class="rail" id="hoyRail"></div>
+    <ul class="hoy-lista m-only" id="hoyLista"></ul>
+    <a class="btn btn-secondary hoy-mas" href="cartelera.html">Ver toda la cartelera</a>
+  </section>
+
+  <!-- 05 Tu visita -->
+  <section class="s-sec" id="visita" style="--c:var(--rojo)">
+    <h2 class="s-title">Todo lo que necesitas saber</h2>
+    <div class="info2">
+      <div class="mapa"><img src="assets/img/sitio/mapa-dore.jpg" alt="Mapa del barrio de las Letras con el Cine Doré marcado en la calle Santa Isabel" loading="lazy"><small>© OpenStreetMap</small></div>
+      <a class="dir" href="https://www.openstreetmap.org/search?query=Calle%20Santa%20Isabel%203%20Madrid" target="_blank" rel="noopener">
+        <span class="tag">Cómo llegar</span>
+        <h3>C/ Santa Isabel 3, 28012 Madrid</h3>
+        <p>Metro Antón Martín (L1) y Lavapiés (L3). Bus 6, 26, 32 y 57.</p>
+        <span class="arrow-btn" aria-hidden="true">→</span>
+      </a>
+      <div class="taquilla">
+        <p class="estado t-cap">Hoy · jueves 17</p>
+        <h3>Hoy hay cine</h3>
+        <p>Taquilla de 17:00 a 20:00. Online, desde 3 días antes.</p>
+        <table><thead><tr><th>Día</th><th>Taquilla</th></tr></thead><tbody id="taqTabla"></tbody></table>
+        <p class="nota">Excepto festivos. En julio y agosto, de 17:30 a 20:30.</p>
+      </div>
+      <div class="lado tarifas">
+        <div class="tarifa" style="--c:var(--amarillo)"><b>3 €</b><span>General</span></div>
+        <div class="tarifa" style="--c:var(--rosa)"><b>2 €</b><span>Reducida</span></div>
+        <div class="tarifa" style="--c:var(--verde-claro)"><b>0 €</b><span>Menores de 18</span></div>
+        <p>Reducida: universitarios, familias numerosas, mayores de 65 y personas en desempleo. Gratis también con discapacidad ≥ 33 %.</p>
+        <p>Abono de 10 sesiones: 20 € (general) y 15 € (reducida). Abono anual: 40 € y 30 €.</p>
+        <a class="btn btn-primary btn-lg" href="cartelera.html" style="margin-top:20px">Comprar entradas</a>
+      </div>
+      <div class="foto-acc"><img src="assets/img/sitio/dore-sala-1-patio.jpg" alt="Patio de butacas de la Sala 1 del Cine Doré" loading="lazy"></div>
+      <div class="lado acc">
+        <span class="tag">Accesibilidad</span>
+        <h3>Todas las salas son accesibles</h3>
+        <ol>
+          <li><b>01</b><h4>Ascensor y rampas</h4><p>Ascensor en el vestíbulo y rampas en el recorrido.</p></li>
+          <li><b>02</b><h4>Sillas de ruedas</h4><p>Sitio reservado en todas las salas.</p></li>
+          <li><b>03</b><h4>Aseos adaptados</h4><p>En el propio cine.</p></li>
+          <li><b>04</b><h4>Bucle magnético</h4><p>Para personas con audífono o implante.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-sec">
+    <h2 class="s-title">Los espacios</h2>
+    <div class="esp">
+      <div class="e-f e1"><img src="assets/img/sitio/dore-sala-1-techo.jpg" alt="Sala 1 del Doré con el techo azul decorado" loading="lazy"><h3>La sala del Salón Doré</h3><p>Reconstruye la sala original del Salón Doré.</p></div>
+      <div class="e-c e2" style="--c:var(--verde-claro)"><h3>Cine al aire libre</h3><p>Abre en julio y agosto.</p></div>
+      <div class="e-f e3"><img src="assets/img/sitio/dore-sala-2.jpg" alt="Sala 2 del Doré, moderna, con butacas negras" loading="lazy"><h3>Sala 2</h3><p>La sala más actual del Doré.</p></div>
+      <div class="e-c e4 grande" style="--c:var(--amarillo)"><h3>El Doré también se visita, se escucha y se alquila.</h3></div>
+      <a class="e-f e5" href="la-filmoteca.html#tienda"><img src="assets/img/sitio/dore-libreria.jpg" alt="Mostrador azul de la Librería del Doré" loading="lazy"><h3>Librería y tienda</h3><p>Carteles, camisetas y publicaciones de la Filmoteca. De martes a domingo.</p><span class="arrow-btn claro" aria-hidden="true">→</span></a>
+      <a class="e-c e6" style="--c:var(--morado)" href="la-filmoteca.html#visitar"><h3>Visitas comentadas</h3><span class="arrow-btn" aria-hidden="true">→</span></a>
+      <div class="e-f e7"><img src="assets/img/sitio/dore-cafeteria.jpg" alt="Cafetería del Doré con azulejos azules y mesas de mármol" loading="lazy"><h3>Cafetería-restaurante</h3><p>Cerrada temporalmente por renovación del servicio.</p></div>
+      <a class="e-c e8" style="--c:var(--rosa)" href="cartelera.html?cat=Encuentros"><h3>Presentaciones y coloquios</h3><p>Sesiones con invitados después de la película.</p><span class="arrow-btn" aria-hidden="true">→</span></a>
+      <a class="e-c e9" style="--c:var(--rojo)" href="#visita"><h3>Alquiler de espacios</h3><p>Escríbenos con 2 meses de antelación.</p><span class="arrow-btn" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 06 Cierre -->
+  <section class="col-dic">
+    <h2>Colecciones de diciembre</h2>
+    <ol class="indice" id="indice"></ol>
+  </section>
+  <section class="cierre">
+    <p class="cierre-t">Nos vemos<br>en la sala.</p>
+    <a class="btn btn-primary" href="cartelera.html"><span class="d-only">Ver toda la cartelera</span><span class="m-only">Ver cartelera</span></a>
+  </section>
+</main>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/imagenes.js"></script>
+<script src="assets/js/sitio.js"></script>
+<script src="assets/js/secciones.js"></script>
+<script src="assets/js/el-dore.js"></script>
+</body>
+</html>

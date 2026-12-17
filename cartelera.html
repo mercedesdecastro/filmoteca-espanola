@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartelera · Cine Doré · Filmoteca Española</title>
+<meta name="claude:search" content="Web de la Filmoteca Española y el Cine Doré: cartelera de diciembre, fichas de película, colecciones y compra de entradas con plano 3D de la sala. Diseño editorial en blanco y negro con colores por ciclo.">
+<meta name="description" content="Todo lo que se proyecta en el Cine Doré, día a día. Filtra por colección o temática y compra tus entradas.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/cartelera.css">
+</head>
+<body data-page="cartelera">
+<main id="main" class="cart">
+  <!-- Cartelera · Carteles editorial (Figma 192:1327 / 192:1423) -->
+  <header class="c-head"><h1 class="c-title">Cartelera</h1></header>
+
+  <!-- Barra: buscador, Filtros y formato -->
+  <section class="c-bar" aria-label="Buscar y filtrar">
+    <div class="c-find">
+      <label class="c-lab" for="q">Encuentra una película</label>
+      <div class="c-find-row">
+        <div class="c-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6"/></svg><input id="q" type="search" placeholder="Buscar por título o director" autocomplete="off"></div>
+        <button class="c-fbtn" id="filterBtn" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="5" r="2" fill="var(--bgc)" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="2" fill="var(--bgc)" stroke="currentColor" stroke-width="1.6"/></svg>Filtros</button>
+      </div>
+    </div>
+    <div class="c-view">
+      <p class="c-lab2"><span class="d">Formato de cartelera</span><span class="m">Formato y filtros</span></p>
+      <div class="c-view-btns" role="group" aria-label="Formato de cartelera">
+        <button class="vbtn" data-view="carteles" aria-pressed="true">Carteles</button>
+        <button class="vbtn" data-view="cine" aria-pressed="false">Película a película</button>
+      </div>
+    </div>
+    <p class="c-count-m" id="countM"></p>
+  </section>
+
+  <!-- Filtro activo (838:905) -->
+  <div class="c-active" id="active" hidden></div>
+
+  <!-- Fecha y número de sesiones -->
+  <div class="c-when" id="whenRow">
+    <button class="c-when-btn" id="dateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal"><span id="rWhen">Todas las fechas</span></button>
+    <span id="rCount"></span>
+    <div class="cal" id="cal" role="dialog" aria-label="Elegir fecha" hidden></div>
+  </div>
+
+  <!-- Programación -->
+  <section class="c-prog" id="out" aria-live="polite"></section>
+
+  <!-- Película a película (398:704 / 398:1034) -->
+  <section class="cine" id="cine" hidden aria-label="Película a película"></section>
+</main>
+
+<!-- Filtros de Cartelera (823:507 / 473:530) -->
+<div class="drawer-bg" id="drawerBg" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="d-top"><h2 id="dTitle">Filtros</h2><button class="d-close" id="dClose">Cerrar</button></div>
+  <input class="d-search" id="dq" type="search" placeholder="Buscar por título o director" aria-label="Buscar por título o director" autocomplete="off">
+  <h3>Colecciones</h3>
+  <div class="d-chips" id="fCiclos"></div>
+  <h3>Temática</h3>
+  <div class="d-chips" id="fCats"></div>
+  <p class="d-sum" id="sumC">Colección: todas</p>
+  <p class="d-sum" id="sumT">Temática: todas</p>
+  <div class="d-acts"><button class="d-reset" id="fClear">Restablecer</button><button class="d-ok" id="dOk">Cerrar filtros</button></div>
+</aside>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/imagenes.js"></script>
+<script src="assets/js/sitio.js"></script>
+<script src="assets/js/cartelera.js"></script>
+</body>
+</html>

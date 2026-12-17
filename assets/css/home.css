@@ -1,0 +1,324 @@
+/* =====================================================================
+   HOME · copia del Figma, página «Home»: escritorio 63:10 (1440) y móvil 76:349 (390)
+   Medidas sacadas de los frames; en móvil cambia el orden (cine vivo tras «¿Qué te apetece ver?»).
+   ===================================================================== */
+.home{display:flex;flex-direction:column}
+.h40{font:600 40px/48px var(--sans);letter-spacing:-1px;text-transform:uppercase}
+
+/* ---------- 4.1 Hero · la sala a oscuras (63:34: 1440×810) ---------- */
+.hero{position:relative;height:810px;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--ink);color:var(--paper)}
+.reel{position:absolute;inset:0}
+.frame{position:absolute;inset:0;transform:translateY(100%);transition:transform 1.1s var(--pull);will-change:transform}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .dim{position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity 1.1s var(--pull)}
+.frame.cur{transform:none;z-index:1}
+.frame.sale{transform:translateY(25%);z-index:1}
+.frame.sale .dim{opacity:.55}
+.frame.entra{transform:none;z-index:2}
+.frame.sin{transition:none}
+/* «asoma siguiente»: tira del fotograma que viene, arriba, sobre la línea negra */
+.asoma{position:absolute;left:0;right:0;top:0;height:16px;z-index:3;background-size:cover;background-position:center 85%;border-bottom:6px solid var(--ink)}
+.grad-sup{position:absolute;left:0;right:0;top:0;height:440px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(2,2,2,.7),rgba(2,2,2,0))}
+.grad-inf{position:absolute;left:0;right:0;bottom:0;height:620px;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(2,2,2,0),rgba(2,2,2,.6))}
+.count{position:absolute;top:40px;left:calc(100% - 352px);width:256px;z-index:4}
+.count p{font:400 13px/20px var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.barra{margin-top:10px;height:2px;background:rgba(247,245,240,.3)}
+.barra i{display:block;height:100%;width:20%;background:var(--paper);transition:width 1.1s var(--pull)}
+.hero-copy{position:absolute;left:76px;right:76px;bottom:38px;z-index:4}
+.hero h1{font:600 140px/128px var(--sans);letter-spacing:-1px;text-transform:uppercase;max-width:1288px}
+.hero h1 a{display:block}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform .7s var(--ease)}
+.hero h1.in .ln>span{transform:none}
+.hero .cyc{font:500 14px/20px var(--mono);text-transform:uppercase;color:var(--cyc,var(--amarillo));opacity:0;transition:opacity .5s var(--ease) .3s}
+.hero .cyc.in{opacity:1}
+.hero-buy{flex:none;width:240px;height:60px;background:var(--paper);color:var(--ink)}
+.hero-buy:hover{transform:scale(1.04)}
+/* título; 16 px; fila con colección (izq.) y botón (dcha.) alineados abajo */
+.hero-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:16px}
+.hero .hero-pie .cyc{margin:0}
+.hero-copy{right:96px}
+/* A24: el hero se queda fijo mientras el scroll pasa los fotogramas */
+.hero-scroll{position:relative}
+.hero-scroll .hero{position:sticky;top:0}
+.frame.vuelve{transform:translateY(100%);z-index:2}
+@media (max-width:1300px){ .hero h1{font-size:clamp(64px,9.7vw,140px);line-height:.92} }
+/* el título también se ajusta al alto para que el hero quepa entero en pantallas bajas */
+@media (min-width:900px){ .hero h1{font-size:min(140px,9.7vw,13.5vh);line-height:.92} .grad-inf{height:75%} .grad-sup{height:55%} }
+
+/* ---------- 4.3 Hoy en el Doré (64:227) ---------- */
+.hoy{display:flex;flex-direction:column;padding:80px 0 104px 40px}
+.hoy-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:0 40px 52px 0}
+.hoy-head .t-xl{font:600 80px/80px var(--sans);letter-spacing:-1px}
+.hoy-head .side{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.hoy-head .fecha{font:500 14px/20px var(--mono);text-transform:uppercase}
+.hoy-head .chips{display:flex;gap:8px}
+.hoy .rail{margin-left:8px;padding-right:40px}
+.hoy-vacio{padding:48px 0;font:600 24px/1.3 var(--sans)}
+.hoy .btn-secondary{margin-top:48px;align-self:flex-start}
+.hoy-ind{display:none}
+
+/* ---------- 4.4 ¿Qué te apetece ver? (253:2125) ---------- */
+.animo{background:var(--ink-2);color:var(--paper);padding:104px 40px}
+.animo h2{font:600 80px/80px var(--sans);letter-spacing:-1px;text-transform:uppercase}
+.animo .intro{font:400 18px/24px var(--sans);margin-top:40px;max-width:860px}
+.animo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:48px 0 64px}
+.animo-chips button{height:46px;padding:0 24px;border:1px solid var(--paper);border-radius:23px;font:600 16px/24px var(--sans);transition:background-color .2s,color .2s}
+.animo-chips button:hover{background:rgba(247,245,240,.12)}
+.animo-chips button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+/* tarjetas: 443 en reposo; la ampliada 672 y las otras 328 (componente 1065:903) */
+.animo-grid{display:flex;gap:16px;height:566px}
+.reco{position:relative;flex:443 1 0;min-width:0;display:flex;flex-direction:column;color:var(--ink);transition:flex-grow .5s var(--ease)}
+.animo-grid.ampl .reco{flex-grow:328}
+.animo-grid.ampl .reco.on{flex-grow:672}
+.reco:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.reco .ph{position:relative;height:414px;flex:none;overflow:hidden;background:#000}
+.reco .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s var(--ease),transform .8s var(--ease)}
+.reco .ancha{opacity:0}
+.reco.on .ancha{opacity:1}
+.reco .info{flex:none;height:152px;background:var(--c);display:flex;flex-direction:column;gap:7px;padding:18px 20px 20px}
+.reco .k{font:500 14px/20px var(--mono)}
+.reco .t{font:600 32px/40px var(--sans);letter-spacing:-1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.animo-grid.ampl .reco .t{font-size:28px;line-height:31px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.reco .w{font:400 18px/24px var(--sans)}
+.reco .sin{display:none}
+.reco-jr{flex:672 1 0;align-self:flex-start;height:172px;background:var(--ink-2);color:var(--paper);display:flex;flex-direction:column;align-items:flex-start;transition:flex-grow .5s var(--ease)}
+.animo-grid.ampl .reco-jr{flex-grow:524}
+.reco-jr .t{font:600 28px/34px var(--sans);margin-top:28px}
+.reco-jr .p{font:400 16px/19px var(--sans);margin-top:14px;max-width:305px}
+.reco-jr .btn{margin-top:auto;min-height:44px;height:44px;padding:0 27px;font-size:15px;background:var(--paper);color:var(--ink)}
+.reco-jr .btn:hover{transform:scale(1.04)}
+.animo-grid.swap>*{animation:in .6s var(--ease) both}
+.animo-grid.swap>*:nth-child(2){animation-delay:.06s}.animo-grid.swap>*:nth-child(3){animation-delay:.12s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+
+/* ---------- 4.5 Colecciones y universo (253:2133) ---------- */
+.uni{padding:104px 40px;display:flex;flex-direction:column;gap:72px}
+.uni-head{display:flex;flex-direction:column;gap:24px;margin-bottom:40px}
+.uni-col:last-child .uni-head{margin-bottom:52px}
+.uni .lead{font:400 18px/24px var(--sans);color:var(--text-2)}
+.uni .lead.ink{color:var(--ink)}
+.bento{display:grid;grid-template-columns:672fr 688fr;height:656px}
+.b-door{position:relative;display:grid;grid-template-columns:minmax(0,375fr) 297fr;background:var(--ink-2);color:var(--paper);border:1px solid var(--text-2)}
+.b-door .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 29px}
+.b-door .txt p{font:400 18px/24px var(--sans);max-width:283px;margin-top:24px}
+.b-door .txt .btn{align-self:flex-start;margin-top:82px}
+.idx{display:flex;flex-direction:column}
+.idx a{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--c);color:var(--ink);font:600 20px/28px var(--sans);transition:padding .3s var(--ease)}
+.idx a span{font-size:19px;transition:transform .3s var(--ease)}
+.idx a:hover{padding-left:24px}
+.idx a:hover span{transform:translateX(4px)}
+.b-right{display:grid;grid-template-rows:1fr 1fr}
+.b-row{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--text-2);border-left:0;color:var(--ink)}
+.b-row+.b-row{border-top:0}
+.b-row .ph{position:relative;overflow:hidden}
+.b-row .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.b-row:hover .ph img{transform:scale(1.05)}
+.b-card{background:var(--c);padding:27px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.b-card .h{font:600 32px/40px var(--sans);letter-spacing:-1px}
+.b-card .p{font:400 18px/24px var(--sans)}
+.b-card .arrow-btn{margin-top:auto;align-self:flex-end}
+.btn-48{min-height:48px;height:48px}
+.web{display:grid;grid-template-columns:680fr 340fr 340fr;grid-template-rows:260px 260px}
+.web>article{position:relative;border:1px solid var(--text-2);overflow:hidden}
+.w-fil{grid-row:1/3;background:#111;color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 24px 32px}
+.w-fil img{position:absolute;left:-60px;top:-40px;width:calc(100% + 120px);height:calc(100% + 80px);object-fit:cover;filter:grayscale(1);transition:transform .8s var(--ease)}
+.w-fil:hover img{transform:scale(1.04)}
+.w-fil::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(2,2,2,0) 30%,rgba(2,2,2,.75))}
+.w-fil>*:not(img){position:relative;z-index:2}
+.w-fil h3{max-width:360px;margin-bottom:43px}
+.w-dore{grid-column:2/4;background:var(--ink-2);color:var(--paper);padding:64px 24px 32px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;border-left:0!important}
+.w-dore h3{font:600 24px/32px var(--sans)}
+.w-dore .fachada{position:absolute;right:52px;top:42px;width:252px;transition:transform .6s var(--ease)}
+.w-dore:hover .fachada{transform:translateY(-6px)}
+.w-tar{background:var(--paper);padding:44px 24px;display:flex;flex-direction:column;gap:24px;border-left:0!important;border-top:0!important}
+.w-tar p{display:flex;align-items:center;gap:24px}
+.w-tar b{font:600 40px/48px var(--sans);min-width:44px;white-space:nowrap}
+.w-tar span{font:600 20px/28px var(--sans)}
+.w-pla{background:var(--rosa);padding:0 24px 24px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;border-left:0!important;border-top:0!important}
+.w-pla h3{font:600 28px/36px var(--sans);max-width:240px}
+
+/* ---------- 4.6 Newsletter (559:120) ---------- */
+.news{padding:0 40px 80px}
+.news-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:24px}
+.news h3{font:600 28px/36px var(--sans)}
+.news p{margin-top:8px;font:400 16px/24px var(--sans)}
+.news form{display:flex;gap:8px;align-items:flex-start}
+.news input{flex:1;min-width:0;height:48px;border:1px solid var(--ink);border-radius:12px;background:var(--paper);padding:0 16px;font:400 16px/24px var(--sans);color:var(--ink)}
+.news input::placeholder{color:var(--text-2)}
+.news .btn{height:48px}
+.news .ok{margin-top:12px}
+
+/* ---------- 4.2 Cine vivo (555:5496: 1440×836) ---------- */
+.vivo{position:relative;background:var(--ink);color:var(--paper);height:836px;height:min(836px,100svh);min-height:560px;overflow:hidden}
+.stack{position:absolute;left:16px;right:16px;bottom:158px}
+.stack h2{width:max-content;font-weight:600;line-height:.8;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;font-size:var(--fs,280px);margin:0}
+.stack h2.base{position:relative;z-index:10}
+.stack h2.ly{position:absolute;left:0;top:0;will-change:transform}
+.vivo p{position:absolute;left:16px;bottom:92px;font:600 32px/1 var(--sans)}
+
+/* ---------- escritorio estrecho ---------- */
+@media (max-width:1200px) and (min-width:900px){
+  .count{left:auto;right:40px}
+  .hero-copy{right:40px}
+}
+
+/* ---------- MÓVIL (76:349) ---------- */
+@media (max-width:899px){
+  .hero-scroll{order:1}
+  .hero{height:780px;height:100svh;min-height:560px}
+  .hoy{order:2}.animo{order:3}.vivo{order:4}.uni{order:5}.news{order:6}
+  .asoma{height:16px;border-bottom-width:4px}
+  .grad-sup{height:360px}.grad-inf{height:520px}
+  .count{top:40px;left:auto;right:32px;width:58px}
+  .count p{font-size:9px;line-height:16px}
+  .count .cw{display:none}
+  main.home{overflow-x:clip}
+  .barra{margin-top:6px}
+  .hero-copy{left:32px;right:32px;bottom:40px;top:auto}
+  .hero h1{font-size:40px;line-height:48px}
+  .hero-pie{flex-wrap:wrap}
+  .hero-buy{width:auto;height:48px;padding:0 20px;background:none;color:var(--paper);border:1.5px solid var(--paper)}
+  .hoy{padding:72px 0 72px 20px}
+  .hoy-head{flex-direction:column;margin:0 20px 24px 0;gap:24px}
+  .hoy-head .t-xl{font-size:40px;line-height:48px;max-width:180px}
+  .hoy-head .side{align-items:flex-start;gap:24px}
+  .hoy .rail{margin:0;padding:0 20px 0 0;gap:12px;scroll-padding-inline:0}
+  .hoy .rail .card{width:300px}
+  .hoy-ind{display:block;margin-top:24px;font:400 12px/16px var(--mono)}
+  .hoy .btn-secondary{margin:24px 20px 0 0;align-self:stretch;min-height:54px}
+  .animo{background:var(--ink);padding:72px 0 72px 20px}
+  .animo h2{font-size:40px;line-height:.92;letter-spacing:-.02em;padding-right:20px}
+  .animo .intro{margin-top:24px;padding-right:40px}
+  .animo-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:36px 0 32px;padding-right:20px}
+  .animo-chips button{flex:none;font:400 15px/18px var(--sans)}
+  .animo-chips button[aria-pressed="true"]{font-weight:600}
+  .animo-grid{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding-right:20px}
+  .reco,.animo-grid.ampl .reco,.animo-grid.ampl .reco.on{flex:none;width:300px;scroll-snap-align:start}
+  .reco .ph{height:360px}
+  .reco .ancha{opacity:0!important}.reco .alta{opacity:1!important}
+  .reco .info{height:auto;min-height:164px;padding:16px 16px 20px}
+  .reco .k{font:400 12px/16px var(--mono)}
+  .reco .t,.animo-grid.ampl .reco .t{font:600 24px/32px var(--sans);letter-spacing:0;white-space:normal}
+  .reco .w{font:600 16px/19px var(--sans)}
+  .reco .sin{display:block;font:400 14px/20px var(--sans)}
+  .reco-jr,.animo-grid.ampl .reco-jr{flex:none;width:300px;height:auto;align-self:stretch;padding:0 20px 24px}
+  .vivo{height:780px}
+  .stack{left:12px;right:12px;top:301px;bottom:auto}
+  .vivo p{left:12px;top:464px;bottom:auto;font-size:19px}
+  .uni{padding:72px 20px;gap:72px}
+  .uni-head{margin-bottom:32px;gap:24px}
+  .uni-col:last-child .uni-head{margin-bottom:32px;gap:12px}
+  .h40{line-height:.92;letter-spacing:-.02em}
+  .bento{display:flex;flex-direction:column;height:auto}
+  .b-door{display:flex;flex-direction:column}
+  .b-door .txt{padding:72px 20px 32px;justify-content:flex-start}
+  .b-door .txt p{font-size:16px;margin-top:20px}
+  .b-door .txt .btn{margin-top:24px}
+  .idx a{flex:none;height:44px;font-size:16px;line-height:19px}
+  .b-row,.b-row.inv{display:flex;flex-direction:column;border-left:1px solid var(--text-2);border-top:0}
+  .b-row .ph{height:240px;order:-1}
+  .b-card{padding:27px 24px 24px}
+  .web{display:flex;flex-direction:column}
+  .web>article{border:1px solid var(--text-2)!important;border-top:0!important}
+  .w-dore{order:1;min-height:275px;padding:96px 20px 20px;border-top:1px solid var(--text-2)!important}
+  .w-dore h3{font-size:20px;line-height:28px;max-width:240px}
+  .w-dore .fachada{right:20px;top:16px;width:120px}
+  .w-tar{order:2;min-height:292px;padding:76px 20px 40px;gap:24px}
+  .w-tar span{font-size:18px;line-height:22px}
+  .w-tar p{gap:42px}
+  .w-fil{order:3;height:400px;padding:0 20px 20px}
+  .w-fil h3{font:600 28px/36px var(--sans);letter-spacing:0;text-transform:none;max-width:250px;margin-bottom:16px}
+  .w-pla{order:4;min-height:200px;padding:52px 20px 20px;justify-content:flex-start}
+  .w-pla h3{font-size:24px;line-height:32px;max-width:230px}
+  .news{padding:0 16px 64px}
+  .news-in{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:899px){ .hero-pie{flex-wrap:nowrap}.hero .hero-pie .cyc{min-width:0}.hero-buy{padding:0 16px;font-size:14px} }
+@media (max-width:899px){ .news-in>*{min-width:0} .news form{flex-direction:column;align-items:stretch} .news .btn{width:100%} }
+
+/* 16 dic: hero que no retiene el scroll (sin sticky); imagen algo mayor y encajada bajo la barra.
+   La animación de los fotogramas y el parallax se hacen en home.js. */
+.hero-scroll{height:auto!important}
+.hero-scroll .hero{position:relative;top:auto}
+.hero{height:calc(100vh - var(--nav) - 16px);height:calc(100svh - var(--nav) - 16px);max-height:820px;min-height:500px}
+.hero .reel{will-change:transform}
+.hero .frame,.hero .frame .dim{transition:none!important}
+.hero .frame{will-change:transform;backface-visibility:hidden}
+@media (max-width:899px){ .hero{height:calc(100vh - var(--nav) - 12px);height:calc(100svh - var(--nav) - 12px);max-height:760px;min-height:520px} }
+
+/* 17 dic: tarjetas ≈ 88 % (proporcional), mismo diseño y distribución */
+.animo-grid{height:auto;gap:14px}
+.reco .ph{height:364px}
+.reco .info{height:auto;min-height:136px;flex:1 0 auto;gap:6px;padding:16px 18px 18px}
+/* el título ya no se corta con «…»: pasa a otra línea y el bloque crece; las tres tarjetas se igualan */
+.reco .t,.animo-grid.ampl .reco .t{white-space:normal;overflow:visible;text-overflow:clip;display:block;-webkit-line-clamp:unset}
+.reco .k{font-size:13px;line-height:18px}
+.reco .t{font-size:28px;line-height:36px}
+.animo-grid.ampl .reco .t{font-size:25px;line-height:28px}
+.reco .w{font-size:16px;line-height:21px}
+.reco-jr{height:152px}
+.reco-jr .t{font-size:25px;line-height:30px;margin-top:22px}
+@media (max-width:899px){
+  .hoy .rail .card{width:264px}
+  .reco,.animo-grid.ampl .reco,.animo-grid.ampl .reco.on{width:264px}
+  .reco .ph{height:318px}
+  .reco .info{height:auto;min-height:148px;padding:14px 14px 18px}
+  .reco .t,.animo-grid.ampl .reco .t{font-size:22px;line-height:29px}
+  .reco .w{font-size:15px;line-height:18px}
+  .reco .sin{font-size:13px;line-height:18px}
+  .reco-jr,.animo-grid.ampl .reco-jr{width:264px;height:auto}
+}
+
+/* =====================================================================
+   17 dic · Hero de paneles apilados (como a24films.com). Sin JavaScript: cada panel es sticky y el
+   siguiente sube y lo tapa. Mejora progresiva: el panel tapado se encoge y oscurece (scroll-driven animations).
+   ===================================================================== */
+.apila{position:relative;background:var(--ink)}
+.ap{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:min(calc(100svh - var(--nav-h)),836px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 32px;color:var(--paper);background:var(--ink);border-top:4px solid #f7f5f0}
+.ap:first-child{border-top:0}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0;filter:brightness(.95)}
+/* capa entre la imagen y el texto: oscurece la base (título y botón) y un poco el lado izquierdo;
+   la mitad superior y el lado derecho de la foto quedan intactos */
+.ap::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(2,2,2,.78) 0%,rgba(2,2,2,.45) 28%,rgba(2,2,2,0) 60%),linear-gradient(to right,rgba(2,2,2,.35) 0%,rgba(2,2,2,0) 55%)}
+/* título y, debajo, el botón; los dos alineados a la izquierda */
+.ap-in{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.ap-buy{position:relative;z-index:3;min-height:56px;padding:0 32px;background:var(--paper);color:var(--ink)}
+.ap-buy:hover{transform:scale(1.04)}
+.ap-buy:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.ap-t{position:relative;z-index:2;align-self:stretch;margin:0;font:600 clamp(64px,min(13vw,22vh),220px)/.85 var(--sans);letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:break-word;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.ap-t a{color:inherit}
+/* todo el panel lleva a la ficha (salvo el botón, que va a la compra) */
+.ap-t a::after{content:"";position:absolute;inset:-100vh -100vw;z-index:-1}
+.ap{isolation:isolate}
+.ap-t a:focus-visible{outline:3px solid var(--paper);outline-offset:6px}
+@supports (animation-timeline: view()){
+  .ap>img{animation:hundir linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes hundir{from{transform:none;filter:brightness(.95)}to{transform:scale(.92);filter:brightness(.5)}}
+}
+@media (prefers-reduced-motion:reduce){ .ap>img{animation:none!important;filter:brightness(.95)} }
+@media (max-width:759px){
+  .ap::after{background:linear-gradient(to top,rgba(2,2,2,.82) 0%,rgba(2,2,2,.5) 38%,rgba(2,2,2,0) 70%),linear-gradient(to right,rgba(2,2,2,.35) 0%,rgba(2,2,2,0) 55%)}
+}
+/* 17 dic: «¿Qué te apetece ver?», carteles sin franjas claras: fondo del color de la colección e imagen ampliada un 6 % */
+.reco .ph{background:var(--c);margin:0;padding:0}
+.reco .ph img{display:block;object-fit:cover;transform:scale(1.06);transform-origin:50% 50%}
+.reco .info{margin-top:0}
+/* móvil: solo la primera película, un panel de pantalla completa; botón a todo el ancho encima del título */
+@media (max-width:759px){
+  .ap:not(:first-child){display:none}
+  .ap{position:relative;height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));padding:0 20px 32px}
+  .ap-in{align-items:stretch;gap:24px}
+  .ap-buy{width:100%}
+  .ap-t{font-size:clamp(48px,15vw,96px)}
+}
+
+/* Cine vivo (16 dic noche, Mercedes): el negro de arriba se ajusta a lo que suben las 9 copias
+   (9 × 21/1408 del ancho ≈ 13,4vw) y debajo queda el mismo hueco para que, al bajar con el ratón, no pisen el claim */
+.vivo,.vivo[class]{height:auto;min-height:0;padding:calc(13.4vw + 40px) 16px 48px}
+.vivo .stack{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.vivo p{position:static;margin-top:calc(13.4vw + 32px)}
+@media (max-width:899px){
+  .vivo,.vivo[class]{padding:calc(13.4vw + 32px) 12px 64px}
+  .vivo p{margin-top:32px}
+}

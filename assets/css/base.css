@@ -1,0 +1,234 @@
+/* =====================================================================
+   BASE COMÚN · tokens del Figma (Foundations), navegación, pie, botones y tarjetas
+   Cada página tiene además su propio CSS en assets/css/<pagina>.css
+   ===================================================================== */
+@font-face{font-family:"PP Neue Montreal";src:url(../fonts/PPNeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url(../fonts/PPNeueMontreal-Semibold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"PP Neue Montreal Mono";src:url(../fonts/PPNeueMontrealMono-Book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal Mono";src:url(../fonts/PPNeueMontrealMono-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+
+:root{
+  /* color base */
+  --paper:#F7F5F0; --subtle:#F2F2F2; --ink:#020202; --ink-2:#191919;
+  --text-2:#4C4C4C; --text-3:#666666; --border:#878787; --line:#E9E9E9;
+  /* estados (punto + texto) */
+  --ok:#255E40; --warn:#826425; --info:#285270; --error:#AD0E15;
+  /* ciclos */
+  --azul-oscuro:#3C82B4; --amarillo:#FABE41; --rojo:#E64B28; --rosa:#F5AFB9; --verde-claro:#8CC8B4;
+  --morado:#9B73AF; --azul-claro:#7DCDDC; --marron:#C8AA87; --verde-oscuro:#379664;
+  /* tipo */
+  --sans:"PP Neue Montreal",Inter,system-ui,-apple-system,sans-serif;
+  --mono:"PP Neue Montreal Mono","IBM Plex Mono",ui-monospace,monospace;
+  /* layout */
+  --pad:40px; --nav:64px; --sec:104px; --gap-sec:48px;
+  --ease:cubic-bezier(.2,0,0,1); --pull:cubic-bezier(.7,0,.2,1);
+}
+@media (max-width:899px){ :root{ --pad:20px; --sec:72px; --gap-sec:24px; } }
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.on-dark :focus-visible,.nav :focus-visible,.foot :focus-visible{outline-color:var(--paper)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+[hidden]{display:none!important}
+
+/* ---------- tipografía (estilos typography/* del Figma) ---------- */
+.t-xl{font:600 80px/.92 var(--sans);letter-spacing:-.0125em;text-transform:uppercase}
+.t-display{font:600 40px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.t-hlg{font:600 32px/1.25 var(--sans);letter-spacing:-.03em}
+.t-hmd{font:600 28px/1.25 var(--sans)}
+.t-hsm{font:600 24px/1.33 var(--sans)}
+.t-title{font:600 20px/1.35 var(--sans)}
+.t-blg{font:400 18px/1.35 var(--sans)}
+.t-bmd{font:400 16px/1.5 var(--sans)}
+.t-bsm{font:400 14px/1.43 var(--sans)}
+.t-label{font:600 14px/1.3 var(--sans);text-transform:uppercase}
+.t-cap{font:400 12px/1.33 var(--mono);text-transform:uppercase;letter-spacing:.02em}
+.t-mono{font:500 14px/1.43 var(--mono);text-transform:uppercase}
+.muted{color:var(--text-2)}
+@media (max-width:899px){ .t-xl{font-size:40px;line-height:1} .t-display{font-size:32px} }
+
+/* ---------- layout ---------- */
+.wrap{padding-inline:var(--pad)}
+.sec{padding:var(--sec) var(--pad)}
+.sec-head{display:flex;flex-direction:column;gap:24px;margin-bottom:var(--gap-sec)}
+.sec-head p{max-width:60ch}
+
+/* ---------- navegación global ---------- */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:50;background:var(--ink);color:var(--paper);display:flex;align-items:center;padding:0 var(--pad);transition:transform .35s var(--ease)}
+.nav.is-hidden{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:8px;color:var(--paper)}
+.logo svg{width:30px;height:auto;flex:none}
+.logo span{font:400 13px/1.05 var(--mono);letter-spacing:-.01em}
+.nav-links{margin-left:auto;display:flex;gap:32px}
+.nav-links a{position:relative;font-size:16px;line-height:24px;padding:13px 0;opacity:.9}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--paper);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
+.nav-links a[aria-current="page"]{opacity:1}
+.nav-cesta{display:flex;align-items:center;gap:8px;margin-left:32px;min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--paper);border-radius:999px;font-size:16px;transition:background .25s var(--ease),color .25s var(--ease)}
+.nav-cesta svg{width:22px;height:22px}
+.nav-cesta:hover,.nav-cesta[aria-current="page"]{background:var(--paper);color:var(--ink)}
+.nav-menu{display:none;margin-left:20px;font:600 16px/24px var(--sans);padding:10px 0}
+.menu{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;padding:0 var(--pad) 32px;visibility:hidden;opacity:0;transition:opacity .3s var(--ease),visibility 0s .3s}
+.menu.open{visibility:visible;opacity:1;transition:opacity .3s var(--ease)}
+.menu-top{height:var(--nav);display:flex;align-items:center;justify-content:space-between}
+.menu-top button{font:600 16px/24px var(--sans);padding:10px 0}
+.menu nav{margin-top:40px;display:flex;flex-direction:column;gap:6px}
+.menu nav a{font:600 clamp(44px,13vw,72px)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase;transform:translateY(24px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.menu.open nav a{transform:none;opacity:1}
+.menu.open nav a:nth-child(2){transition-delay:.05s}.menu.open nav a:nth-child(3){transition-delay:.1s}.menu.open nav a:nth-child(4){transition-delay:.15s}.menu.open nav a:nth-child(5){transition-delay:.2s}
+.menu .menu-foot{margin-top:auto;font:400 14px/1.5 var(--sans);opacity:.75}
+main{padding-top:var(--nav)}
+@media (max-width:899px){ .nav-links{display:none} .nav-menu{display:block} .nav-cesta{margin-left:auto;padding:0;justify-content:center;border:0} .nav-cesta-txt{display:none} .logo svg{width:26px} .logo span{font-size:12px} }
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:9999px;font:600 16px/24px var(--sans);white-space:nowrap;transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),border-color .2s}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:#333}
+.btn-secondary{border:1px solid var(--ink);min-height:62px;padding:0 32px}
+.btn-secondary:hover{background:var(--ink);color:var(--paper)}
+.btn-paper{background:var(--paper);color:var(--ink);min-height:52px}
+.btn-paper:hover{transform:scale(1.04)}
+.btn-lg{min-height:56px}
+.btn[aria-disabled="true"],.btn:disabled{background:var(--line);color:var(--text-3);pointer-events:none}
+.arrow-btn{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 20px/1 var(--sans);transition:transform .3s var(--ease)}
+.arrow-btn:hover{transform:scale(1.08)}
+.link{font:600 17px/1.3 var(--sans);display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid currentColor;border-radius:9999px;font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.02em;width:max-content}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:9999px;font:400 14px/20px var(--sans);transition:background-color .2s,color .2s}
+.chip[aria-pressed="true"],.chip.is-on{background:var(--ink);color:var(--paper)}
+.chip:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- estado de disponibilidad: punto + texto ---------- */
+.estado{display:inline-flex;align-items:center;gap:8px;font:600 14px/19px var(--sans)}
+.estado::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--dot,var(--ok));box-shadow:0 0 0 1.5px var(--paper)}
+.estado[data-e="pocas"]{--dot:var(--warn)} .estado[data-e="presentacion"]{--dot:var(--info)} .estado[data-e="agotado"]{--dot:var(--error)}
+
+/* ---------- tarjeta de sesión (cartel + bloque de color) ---------- */
+.card{position:relative;display:flex;flex-direction:column;width:250px;flex:none;border-top:1px solid var(--border);color:var(--ink)}
+.card-time{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:11px 0 18px}
+.card-time b{font:600 26px/34px var(--sans);font-variant-numeric:tabular-nums}
+.card-time span{font:600 16px/21px var(--sans);color:var(--text-2);text-align:right}
+.card-img{aspect-ratio:250/374;overflow:hidden;background:var(--ink-2)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .card-img img{transform:scale(1.04)}
+.card-info{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 16px 32px;background:var(--c,var(--paper));min-height:284px}
+.card-info .k{font:600 14px/18px var(--sans);text-transform:uppercase}
+.card-info h3{font:600 20px/26px var(--sans);margin-top:0}
+.card-info h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card-info .m{font:400 16px/21px var(--sans)}
+.card-info .estado{font:600 14px/19px var(--sans)}
+/* variante Home (Figma 64:227): hora 32/40 y sala en Mono */
+.card--home .card-time b,.hoy .card-time b{font:600 32px/40px var(--sans);letter-spacing:-1px}
+.card--home .card-time span,.hoy .card-time span{font:500 14px/20px var(--mono);text-transform:uppercase}
+.card-info .estado{margin-top:auto}
+.card-info .estado+.btn,.card-info .estado+span.btn{margin-top:6px}
+.hoy .card-info{min-height:264px;padding-bottom:12px}
+.hoy .card-info .k{font:500 14px/20px var(--mono)}
+.hoy .card-info h3{font-size:20px;line-height:28px}
+.hoy .card-info .m{line-height:24px}
+.card-info .btn{position:relative;z-index:2;width:100%;min-height:48px;padding:0 10px}
+@media (max-width:899px){ .card{width:min(76vw,300px)} }
+
+/* fila deslizable de tarjetas */
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.rail.dragging a{pointer-events:none}
+@media (max-width:899px){ .rail{gap:16px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)} }
+
+/* ---------- pie ---------- */
+.foot{background:var(--ink);color:var(--paper);padding:64px var(--pad) 0;overflow:hidden}
+.foot-cols{display:grid;grid-template-columns:210px 325px 210px 210px;gap:20px}
+.foot h2{font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+.foot p{font-size:16px;line-height:24px;margin-bottom:8px}
+.foot-links h2{margin-bottom:0}
+.foot-links a{display:flex;align-items:center;min-height:44px}
+.foot-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot hr{border:0;border-top:1px solid #A8A8A8;margin:48px 0}
+.foot .legal{font:400 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.02em}
+.foot .lema{font:600 128px/.88 var(--sans);letter-spacing:-.03em;text-transform:uppercase;margin:48px 0 -.2em -.04em;white-space:nowrap}
+@media (max-width:899px){ .foot-cols{grid-template-columns:1fr 1fr;gap:32px 20px} .foot-cols>:first-child{grid-column:1/-1} .foot-cols>:nth-child(2){grid-column:1/-1} .foot .lema{font-size:19vw} }
+
+/* ---------- entrada al hacer scroll ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .reveal{opacity:1;transform:none}
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 16 dic (Mercedes): botones negros = solo crecen un poco al pasar el ratón; botones de contorno = filete gris que pasa a negro */
+:root{--stroke:#BDBDBD}
+.btn{transition:transform .2s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--ink);color:var(--paper);transform:scale(1.04)}
+.btn-secondary{border-color:var(--stroke)}
+.btn-secondary:hover,.btn-secondary:focus-visible{background:none;color:var(--ink);border-color:var(--ink)}
+.foot-cols{grid-template-columns:210px 325px 210px 210px minmax(0,1fr)}
+.foot-logos{display:flex;justify-content:flex-end;align-items:flex-start}
+.foot-logos img{width:319px;max-width:100%;height:auto}
+@media (max-width:1100px){ .foot-cols{grid-template-columns:210px 325px 210px 210px} .foot-logos{grid-column:1/-1;justify-content:flex-start} }
+@media (max-width:899px){ .foot-cols{grid-template-columns:1fr 1fr} .foot-logos{grid-column:1/-1;justify-content:flex-start} }
+
+/* 16 dic noche (Mercedes): botones de selección = contorno gris, negro con hover, relleno negro cuando están elegidos */
+.chip{border-color:var(--stroke)}
+.chip:hover{background:none;color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed="true"],.chip.is-on,.chip[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* 17 dic: tarjetas de sesión algo más compactas (≈ 88 %, proporcional). Mismo diseño y distribución;
+   el cartel sigue completo (250×374) y el botón ocupa todo el ancho con el texto en una línea. */
+.card{width:220px}
+.card-time{padding:9px 0 15px}
+.card-time b{font-size:23px;line-height:30px}
+.card-time span{font-size:14px;line-height:19px}
+.card-info{gap:5px;padding:11px 14px 26px;min-height:250px}
+.card-info .k{font-size:13px;line-height:17px}
+.card-info h3{font-size:18px;line-height:23px}
+.card-info .m{font-size:14px;line-height:19px}
+.card-info .estado{font-size:13px;line-height:17px}
+.card-info .btn{min-height:44px;font-size:15px}
+.card--home .card-time b,.hoy .card-time b{font-size:28px;line-height:35px}
+.card--home .card-time span,.hoy .card-time span{font-size:13px;line-height:18px}
+.hoy .card-info{min-height:232px;padding-bottom:11px}
+.hoy .card-info .k{font-size:13px;line-height:18px}
+.hoy .card-info h3{font-size:18px;line-height:25px}
+.hoy .card-info .m{line-height:21px}
+@media (max-width:899px){ .card{width:min(68vw,264px)} }
+
+/* 17 dic: barra de navegación siempre visible y por encima de todo. Su alto vive en --nav (64 px) y
+   --nav-h es su alias: los elementos pegajosos se pegan justo debajo (top: var(--nav-h)), nunca detrás */
+:root{--nav-h:var(--nav)}
+.nav{z-index:100;background:#020202;transform:none!important}
+.menu{z-index:110}
+.skip{z-index:120}
+
+/* 17 dic: carteles de las tarjetas sin franjas blancas. Contenedor 2:3 del color de su colección, pegado al
+   recuadro de color; la imagen siempre cubre y se amplía un 6 % desde el centro para recortar el margen
+   blanco que traen algunos archivos (Tierra y libertad, Le Père Noël est une ordure, Un botín de 500.000 dólares…) */
+.card-img{aspect-ratio:2/3;overflow:hidden;padding:0;border:0;margin:0;background:var(--c,var(--ink-2))}
+.card-img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transform-origin:50% 50%}
+.card:hover .card-img img{transform:scale(1.12)}
+.card-info{margin-top:0}
+
+/* 17 dic · solo móvil: newsletter (todas las páginas). En columna, el campo tenía flex:1 y se aplastaba;
+   ahora mide lo mismo que el botón, con más aire, el texto centrado en vertical y letra de 16 px
+   (así el móvil no hace zoom al escribir) */
+@media (max-width:899px){
+  body .news form{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  body .news input{flex:none;display:block;width:100%;height:56px;padding:0 18px;font-size:16px;line-height:normal;border-radius:12px;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+  body .news form .btn{width:100%;height:56px;min-height:56px;margin:0}
+}

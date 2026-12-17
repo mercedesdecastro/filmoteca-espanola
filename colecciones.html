@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colecciones · Filmoteca Española</title>
+<meta name="claude:search" content="Colecciones de diciembre de la Filmoteca Española: retrospectivas, ciclos por temática y propuestas según lo que te apetezca ver, cada una con su color.">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/colecciones.css">
+</head>
+<body data-page="colecciones">
+<main id="main">
+  <!-- Cabecera -->
+  <section class="co-hero on-dark">
+    <h1 class="co-title">Colecciones</h1>
+    <div class="co-strip" id="coStrip" aria-live="polite"></div>
+    <div class="co-arrows"><button class="arrow-btn claro" id="coPrev" aria-label="Imágenes anteriores">←</button><button class="arrow-btn claro" id="coNext" aria-label="Imágenes siguientes">→</button></div>
+    <p class="t-display">El cine no se acaba<br>en los créditos.</p>
+    <p class="t-blg">Historias que vuelven. Películas que descubres. Nuevas formas de mirar.</p>
+  </section>
+
+  <!-- Las protagonistas del mes -->
+  <section class="sec co-sec solo-esc">
+    <div class="sec-head"><h2 class="co-h2">Las protagonistas del mes</h2><p class="t-blg">Dos maneras de entrar en el cine de este diciembre.</p></div>
+    <div class="destacadas" id="destacadas"></div>
+  </section>
+
+  <!-- Todo un mes por descubrir -->
+  <section class="sec co-sec">
+    <div class="sec-head"><h2 class="co-h2"><span class="solo-esc">Todo un mes por descubrir</span><span class="solo-movil">Descubre el cine.</span></h2><p class="t-blg">Explora por temática o déjate llevar por las imágenes.</p></div>
+    <div class="co-filtros">
+      <div class="dd" id="ddMes"></div>
+      <div class="dd" id="ddTema"></div>
+      <span class="t-bmd muted" id="cuenta"></span>
+    </div>
+    <div class="co-grid" id="coGrid"></div>
+  </section>
+
+  <!-- ¿Qué te apetece descubrir? -->
+  <section class="sec co-sec solo-esc">
+    <div class="sec-head"><h2 class="co-h2">¿Qué te apetece descubrir?</h2><p class="t-blg">No tienes que saber de cine para disfrutarlo.</p></div>
+    <div class="ganas" id="ganas"></div>
+  </section>
+
+</main>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/imagenes.js"></script>
+<script src="assets/js/sitio.js"></script>
+<script src="assets/js/colecciones.js"></script>
+</body>
+</html>
